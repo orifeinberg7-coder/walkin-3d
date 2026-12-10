@@ -810,9 +810,15 @@
           <svg id="duskSvg" viewBox="0 0 1000 1033" preserveAspectRatio="none"></svg>
         </div>
 
+        <!-- Optional 2D Real ZTLV Masterplan Overlay Mode -->
+        <div class="dusk-view" id="planView">
+          <img src="r/siteplan.jpg" alt="תוכנית העמדה וסביבה" style="object-fit:contain;background:#f4f3ef;">
+        </div>
+
         <div class="stage-top-bar">
           <div class="view-toggle" id="towerViewSwitch">
             <button class="active" id="btnView3D">מודל 3D אינטראקטיבי</button>
+            <button id="btnViewPlan">תוכנית העמדה</button>
             <button id="btnViewDusk">הדמיית ערב</button>
           </div>
           <button class="fs-btn" id="btnToggleFS">⛶ מסך מלא 3D</button>
@@ -1036,11 +1042,13 @@
   const FLOOR_LAYOUTS = {"A":{"1":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-A","est":false,"x":9.25,"z":-5.25,"ccw":false},{"id":"A-B","est":false,"x":10.25,"z":6.25,"ccw":false},{"id":"A-C","est":false,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":false,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-E","est":false,"x":0.0,"z":-4.25,"ccw":false}]},"2":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":true,"x":10.25,"z":6.25,"ccw":false},{"id":"A-E","est":true,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-C","est":true,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"3":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":true,"x":10.25,"z":6.25,"ccw":false},{"id":"A-E","est":true,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-C","est":true,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"4":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":false,"x":10.25,"z":6.25,"ccw":false},{"id":"A-C","est":false,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-E","est":false,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"5":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":true,"x":10.25,"z":6.25,"ccw":false},{"id":"A-E","est":true,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-C","est":true,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"6":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":false,"x":10.25,"z":6.25,"ccw":false},{"id":"A-C","est":false,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-E","est":false,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"7":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":true,"x":10.25,"z":6.25,"ccw":false},{"id":"A-E","est":true,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-C","est":true,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"8":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":true,"x":10.25,"z":6.25,"ccw":false},{"id":"A-E","est":true,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-C","est":true,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"9":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":false,"x":10.25,"z":6.25,"ccw":false},{"id":"A-C","est":false,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-E","est":false,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"10":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":true,"x":10.25,"z":6.25,"ccw":false},{"id":"A-E","est":true,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-C","est":true,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"11":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":true,"x":10.25,"z":6.25,"ccw":false},{"id":"A-E","est":true,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-C","est":true,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"12":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":false,"x":10.25,"z":6.25,"ccw":false},{"id":"A-C","est":false,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-E","est":false,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"13":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":true,"x":10.25,"z":6.25,"ccw":false},{"id":"A-E","est":true,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-C","est":true,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"14":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-B","est":true,"x":10.25,"z":6.25,"ccw":false},{"id":"A-E","est":true,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-C","est":true,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false},{"id":"A-A","est":true,"x":9.25,"z":-5.25,"ccw":false}]},"15":{"core":{"x":-0.0,"z":2.0,"w":8.0,"d":5.4},"span":{"w":30.25,"d":23.25},"items":[{"id":"A-A","est":false,"x":9.25,"z":-5.25,"ccw":false},{"id":"A-B","est":false,"x":10.25,"z":6.25,"ccw":false},{"id":"A-C","est":false,"x":-4.25,"z":8.0,"ccw":false},{"id":"A-E","est":false,"x":0.0,"z":-4.25,"ccw":false},{"id":"A-D","est":true,"x":-10.5,"z":-2.0,"ccw":false}]},"16":{"core":{"x":1.12,"z":0.75,"w":8.0,"d":5.4},"span":{"w":26.5,"d":25.75},"items":[{"id":"A-MPH1","est":false,"x":-0.88,"z":-2.25,"ccw":false},{"id":"A-F","est":false,"x":-6.13,"z":8.5,"ccw":false},{"id":"A-B","est":true,"x":6.37,"z":5.0,"ccw":false},{"id":"A-A","est":true,"x":9.87,"z":-6.5,"ccw":false}]},"17":{"core":{"x":-3.25,"z":-2.62,"w":8.0,"d":5.4},"span":{"w":22.25,"d":21.5},"items":[{"id":"A-B","est":false,"x":4.5,"z":5.88,"ccw":false},{"id":"A-MPH2","est":false,"x":3.25,"z":-7.37,"ccw":false},{"id":"A-MPH3","est":false,"x":-7.5,"z":-2.87,"ccw":true}]},"18":{"core":{"x":-0.0,"z":1.62,"w":8.0,"d":5.4},"span":{"w":20.25,"d":15.0},"items":[{"id":"A-PH1","est":false,"x":-3.0,"z":1.62,"ccw":false},{"id":"A-PH2","est":false,"x":4.25,"z":1.62,"ccw":true}]}},"B":{"1":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-A","est":false,"x":6.13,"z":-6.5,"ccw":false},{"id":"B-B","est":false,"x":6.63,"z":3.5,"ccw":false},{"id":"B-C","est":false,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-D","est":false,"x":-3.62,"z":-3.25,"ccw":false}]},"2":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"3":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"4":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":false,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":false,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"5":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"6":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"7":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":false,"x":6.63,"z":3.5,"ccw":false},{"id":"B-C","est":false,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-D","est":false,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"8":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"9":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"10":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":false,"x":6.63,"z":3.5,"ccw":false},{"id":"B-C","est":false,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-D","est":false,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"11":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"12":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"13":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":false,"x":6.63,"z":3.5,"ccw":false},{"id":"B-C","est":false,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-D","est":false,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"14":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"15":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-B","est":true,"x":6.63,"z":3.5,"ccw":false},{"id":"B-D","est":true,"x":-3.62,"z":-3.25,"ccw":false},{"id":"B-C","est":true,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-A","est":true,"x":6.13,"z":-6.5,"ccw":false}]},"16":{"core":{"x":-0.62,"z":-0.0,"w":7.2,"d":5.6},"span":{"w":20.0,"d":23.25},"items":[{"id":"B-A","est":false,"x":6.13,"z":-6.5,"ccw":false},{"id":"B-B","est":false,"x":6.63,"z":3.5,"ccw":false},{"id":"B-C","est":false,"x":-3.62,"z":6.5,"ccw":false},{"id":"B-D","est":false,"x":-3.62,"z":-3.25,"ccw":false}]},"17":{"core":{"x":-1.38,"z":1.75,"w":7.2,"d":5.6},"span":{"w":20.0,"d":22.25},"items":[{"id":"B-A","est":false,"x":2.37,"z":-6.0,"ccw":false},{"id":"B-B","est":false,"x":7.12,"z":5.25,"ccw":false},{"id":"B-MPH","est":false,"x":-4.38,"z":1.75,"ccw":true}]},"18":{"core":{"x":3.12,"z":-1.62,"w":7.2,"d":5.6},"span":{"w":15.5,"d":19.5},"items":[{"id":"B-PH1","est":false,"x":-2.13,"z":-2.87,"ccw":true},{"id":"B-PH2","est":false,"x":3.12,"z":-1.62,"ccw":true}]}},"C":{"1":{"core":{"x":2.38,"z":-2.12,"w":4.0,"d":7.2},"span":{"w":20.5,"d":25.5},"items":[{"id":"C-A","est":false,"x":3.38,"z":7.38,"ccw":false},{"id":"C-A1","est":false,"x":-5.62,"z":5.88,"ccw":false},{"id":"C-B","est":false,"x":6.63,"z":-5.62,"ccw":true},{"id":"C-B1","est":false,"x":-2.62,"z":-5.12,"ccw":true}]},"2":{"core":{"x":-0.75,"z":2.0,"w":4.0,"d":7.2},"span":{"w":17.75,"d":33.75},"items":[{"id":"C-B3","est":false,"x":-3.5,"z":4.0,"ccw":true},{"id":"C-A","est":true,"x":4.25,"z":11.5,"ccw":false},{"id":"C-B1","est":true,"x":-1.75,"z":-9.25,"ccw":true},{"id":"C-B","est":true,"x":5.25,"z":-1.5,"ccw":true}]},"3":{"core":{"x":-0.75,"z":-4.12,"w":4.0,"d":7.2},"span":{"w":17.75,"d":29.5},"items":[{"id":"C-D","est":false,"x":5.75,"z":7.13,"ccw":true},{"id":"C-B1","est":true,"x":-4.25,"z":-7.12,"ccw":true},{"id":"C-B3","est":true,"x":-1.75,"z":6.13,"ccw":true},{"id":"C-B","est":true,"x":5.0,"z":-7.62,"ccw":true}]},"4":{"core":{"x":-0.62,"z":-4.12,"w":4.0,"d":7.2},"span":{"w":17.5,"d":29.5},"items":[{"id":"C-D1","est":false,"x":5.13,"z":7.38,"ccw":true},{"id":"C-B1","est":true,"x":-4.12,"z":-7.12,"ccw":true},{"id":"C-B3","est":true,"x":-1.62,"z":6.13,"ccw":true},{"id":"C-B","est":true,"x":5.13,"z":-7.62,"ccw":true}]},"5":{"core":{"x":-0.62,"z":-4.12,"w":4.0,"d":7.2},"span":{"w":17.5,"d":29.5},"items":[{"id":"C-D2","est":false,"x":4.88,"z":7.38,"ccw":true},{"id":"C-B1","est":true,"x":-4.12,"z":-7.12,"ccw":true},{"id":"C-B3","est":true,"x":-1.62,"z":6.13,"ccw":true},{"id":"C-B","est":true,"x":5.13,"z":-7.62,"ccw":true}]},"6":{"core":{"x":1.62,"z":-5.5,"w":4.0,"d":7.2},"span":{"w":19.0,"d":28.75},"items":[{"id":"C-E","est":false,"x":-1.63,"z":-6.5,"ccw":true},{"id":"C-F","est":false,"x":5.12,"z":-6.5,"ccw":true},{"id":"C-D2","est":true,"x":3.37,"z":8.25,"ccw":true},{"id":"C-B3","est":true,"x":-4.13,"z":4.5,"ccw":true}]},"7":{"core":{"x":3.0,"z":-4.75,"w":4.0,"d":7.2},"span":{"w":21.75,"d":27.25},"items":[{"id":"C-E1","est":false,"x":0.75,"z":-5.75,"ccw":true},{"id":"C-F1","est":false,"x":6.5,"z":-5.75,"ccw":true},{"id":"C-D2","est":true,"x":4.5,"z":7.5,"ccw":true},{"id":"C-B3","est":true,"x":-5.5,"z":2.75,"ccw":true}]},"8":{"core":{"x":0.25,"z":3.25,"w":4.0,"d":7.2},"span":{"w":16.25,"d":16.25},"items":[{"id":"C-MPH1","est":false,"x":0.25,"z":-4.75,"ccw":false},{"id":"C-MPH2","est":false,"x":0.25,"z":3.25,"ccw":false}]},"9":{"core":{"x":-2.75,"z":1.0,"w":4.0,"d":7.2},"span":{"w":10.75,"d":15.75},"items":[{"id":"C-PH","est":false,"x":-2.75,"z":1.0,"ccw":false}]}}};
   const BY_ID = Object.fromEntries(APTS.map(a => [`${a.b}-${a.t}`, a]));
 
-  // True Masterplan Building Positions & Dusk SVG Overlay Coords
+  // True ZTLV Masterplan Building Positions (measured from site_grid.jpg: 1024x714, tilted -7.6 deg along HaHistadrut St.)
+  const SITE_ROT = -0.133;
+  const mp = (px, py) => [(px - 500) / 11.0, (py - 345) / 11.0];
   const BLD = {
-    A: { n: '1', top: 18, typ: 15, pos: [6.8, 0, -6.8], w: 10.6, d: 8.2, svgE: [[80,811,240],[165,831,150],[420,831,190]] },
-    B: { n: '2', top: 18, typ: 16, pos: [6.8, 0,  6.8], w: 8.0,  d: 8.8, svgE: [[465,826,320],[560,847,243],[757,847,289]] },
-    C: { n: '3', top: 9,  typ: 7,  pos: [-7.4, 0, 5.2], w: 7.4,  d: 10.2,svgE: [[560,852,516],[670,857,465],[950,842,491]] }
+    A: { n: '1', top: 18, typ: 15, pos: [mp(583, 265)[0], 0, mp(583, 265)[1]], w: 11.3, d: 8.7, rot: SITE_ROT, svgE: [[80,811,240],[165,831,150],[420,831,190]] },
+    B: { n: '2', top: 18, typ: 16, pos: [mp(571, 416)[0], 0, mp(571, 416)[1]], w: 9.8,  d: 9.2, rot: SITE_ROT, svgE: [[465,826,320],[560,847,243],[757,847,289]] },
+    C: { n: '3', top: 9,  typ: 7,  pos: [mp(437, 382)[0], 0, mp(437, 382)[1]], w: 8.0,  d: 11.1,rot: SITE_ROT, svgE: [[560,852,516],[670,857,465],[950,842,491]] }
   };
 
   /* ===================== BILINGUAL COPY (SIMPLIFIED & CLEAN) ===================== */
@@ -1081,7 +1089,8 @@
       pickTitle: 'בחרו בניין, קומה ודירה בתלת־ממד',
       pickSub: 'שלושה שלבים פשוטים: בוחרים קומה על הבניין, רואים את מבנה הקומה האמיתי ב־3D, ונכנסים לסיור מרוהט בדירה.',
       s1: 'בניין וקומה', s2: 'סיור 3D בדירה', s3: 'התאמה ותיאום',
-      v3D: 'מודל 3D אינטראקטיבי', vDusk: 'הדמיית ערב',
+      v3D: 'מודל 3D אינטראקטיבי', vPlan: 'תוכנית העמדה', vDusk: 'הדמיית ערב',
+      stHist: 'רח׳ ההסתדרות', stKook: 'רח׳ הרב קוק', stAnd: 'רח׳ אנדריוס',
       fsEnter: '⛶ מסך מלא 3D', fsExit: '✕ חזרה לעמוד הפרויקט',
       t1Kicker: 'שלב 1 מתוך 3', t1Title: 'בחרו בניין וקומה',
       t1Sub: 'לחצו על קומה במודל ה־3D או בחרו מהמספרים למטה.',
@@ -1155,7 +1164,8 @@
       pickTitle: 'Choose Your Floor & Apartment in 3D',
       pickSub: 'Three simple steps: pick a floor on the 3D building, inspect the real 1:1 floor structure, and tour the furnished apartment in 3D.',
       s1: 'Building & Floor', s2: '3D Apartment Tour', s3: 'Fit & Visit',
-      v3D: 'Interactive 3D Model', vDusk: 'Dusk Render',
+      v3D: 'Interactive 3D Model', vPlan: 'Site Masterplan', vDusk: 'Dusk Render',
+      stHist: 'HaHistadrut St.', stKook: 'HaRav Kook St.', stAnd: 'Andrews St.',
       fsEnter: '⛶ Fullscreen 3D', fsExit: '✕ Back to Project Page',
       t1Kicker: 'Step 1 of 3', t1Title: 'Choose Building & Floor',
       t1Sub: 'Click any floor directly on the 3D buildings or pick below.',
@@ -1395,135 +1405,332 @@
 
   function addTree(parent, x, z, s = 1) {
     const g = new THREE.Group();
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.14 * s, 0.17 * s, 0.85 * s, 7), new THREE.MeshStandardMaterial({ color: 0x8b7762, roughness: 0.9 }));
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.11 * s, 0.14 * s, 0.85 * s, 7), new THREE.MeshStandardMaterial({ color: 0x7d6852, roughness: 0.9 }));
     trunk.position.y = 0.42 * s;
     g.add(trunk);
-    const crown = new THREE.Mesh(new THREE.IcosahedronGeometry(0.85 * s, 0), s > 1 ? MAT.plantDark : MAT.plant);
-    crown.position.y = 1.38 * s;
+    const crownMat = (Math.abs(Math.round(x * 7 + z * 3)) % 2 === 0) ? MAT.plant : MAT.plantDark;
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(0.82 * s, 12, 10), crownMat);
+    crown.scale.y = 0.84;
+    crown.position.y = 1.28 * s;
     crown.castShadow = true;
     g.add(crown);
-    g.position.set(x, 0.14, z);
+    g.position.set(x, 0.20, z);
     parent.add(g);
+  }
+
+  function makeExtrudedPoly(ptsPx, height, yBase, mat, smooth = false) {
+    const worldPts = ptsPx.map(([px, py]) => {
+      const [wx, wz] = mp(px, py);
+      return new THREE.Vector2(wx, -wz);
+    });
+    const shape = new THREE.Shape();
+    if (smooth && worldPts.length >= 4) {
+      const curve = new THREE.SplineCurve([...worldPts, worldPts[0]]);
+      const sampled = curve.getPoints(40);
+      shape.moveTo(sampled[0].x, sampled[0].y);
+      for (let i = 1; i < sampled.length; i++) shape.lineTo(sampled[i].x, sampled[i].y);
+    } else {
+      shape.moveTo(worldPts[0].x, worldPts[0].y);
+      for (let i = 1; i < worldPts.length; i++) shape.lineTo(worldPts[i].x, worldPts[i].y);
+    }
+    shape.closePath();
+    const geo = new THREE.ExtrudeGeometry(shape, { depth: height, bevelEnabled: false });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.rotation.x = -Math.PI / 2;
+    mesh.position.y = yBase;
+    mesh.receiveShadow = true;
+    return mesh;
   }
 
   function buildTowersWorld() {
     towersGroup.clear();
     towerFloorHitboxes.length = 0;
 
+    // 1. Urban Ground, Coastal Horizon & Streets (from ZTLV 'סביבה + העמדה' aerial plan)
     const ground = new THREE.Mesh(
-      new THREE.PlaneGeometry(520, 520),
-      new THREE.MeshStandardMaterial({ color: 0xe3dfd4, roughness: 0.94 })
+      new THREE.PlaneGeometry(560, 560),
+      new THREE.MeshStandardMaterial({ color: 0xdedad0, roughness: 0.95 })
     );
     ground.rotation.x = -Math.PI / 2;
     ground.receiveShadow = true;
     towersGroup.add(ground);
 
-    const beach = new THREE.Mesh(new THREE.PlaneGeometry(24, 520), new THREE.MeshStandardMaterial({ color: 0xf0d29c, roughness: 0.88 }));
+    const beach = new THREE.Mesh(new THREE.PlaneGeometry(26, 560), new THREE.MeshStandardMaterial({ color: 0xf0d29c, roughness: 0.88 }));
     beach.rotation.x = -Math.PI / 2;
-    beach.position.set(-46, 0.04, 0);
+    beach.position.set(-64, 0.03, 0);
     towersGroup.add(beach);
 
-    const sea = new THREE.Mesh(new THREE.PlaneGeometry(200, 520), new THREE.MeshStandardMaterial({ color: 0x2c8eae, roughness: 0.28, metalness: 0.12 }));
+    const sea = new THREE.Mesh(new THREE.PlaneGeometry(210, 560), new THREE.MeshStandardMaterial({ color: 0x2c8eae, roughness: 0.28, metalness: 0.12 }));
     sea.rotation.x = -Math.PI / 2;
-    sea.position.set(-156, 0.06, 0);
+    sea.position.set(-180, 0.05, 0);
     towersGroup.add(sea);
 
-    // Masterplan Plot Pad (warm travertine stone podium)
-    const sitePad = new THREE.Mesh(
-      new THREE.BoxGeometry(30, 0.20, 29),
-      new THREE.MeshStandardMaterial({ color: 0xf4eee2, roughness: 0.85 })
+    // Real Surrounding Streets: HaHistadrut (East), HaRav Kook (West), Andrews/Brenner (North)
+    const roadMat = new THREE.MeshStandardMaterial({ color: 0x6b7177, roughness: 0.88 });
+    const walkMat = new THREE.MeshStandardMaterial({ color: 0xd5d0c5, roughness: 0.9 });
+    const addRoad = (px, py, w, len, rotY) => {
+      const [rx, rz] = mp(px, py);
+      const rg = new THREE.Group();
+      rg.position.set(rx, 0.02, rz);
+      rg.rotation.y = rotY;
+      const sw = new THREE.Mesh(new THREE.BoxGeometry(w + 1.5, 0.05, len), walkMat);
+      sw.receiveShadow = true; rg.add(sw);
+      const asph = new THREE.Mesh(new THREE.BoxGeometry(w, 0.07, len), roadMat);
+      asph.receiveShadow = true; rg.add(asph);
+      const dashMat = new THREE.MeshBasicMaterial({ color: 0xebecee });
+      for (let dz = -len / 2 + 2; dz < len / 2 - 2; dz += 3.2) {
+        const dash = new THREE.Mesh(new THREE.PlaneGeometry(0.12, 1.4), dashMat);
+        dash.rotation.x = -Math.PI / 2;
+        dash.position.set(0, 0.045, dz);
+        rg.add(dash);
+      }
+      towersGroup.add(rg);
+    };
+    addRoad(700, 360, 3.8, 72, SITE_ROT); // HaHistadrut St. (East)
+    addRoad(223, 350, 3.1, 72, SITE_ROT); // HaRav Kook St. (West)
+    addRoad(530,  68, 3.6, 86, Math.PI / 2 - 0.03); // Andrews / Brenner St. (North)
+
+    // 2. Exact Blue L-Shaped Permit Boundary ('תחום היתר') Podium & Blue Outline
+    const permitPts = [
+      [254,195],[388,218],[608,183],[680,190],[626,496],
+      [368,452],[392,305],[378,292],[360,315],[330,318],[254,304],[241,284]
+    ];
+    const travertineMat = new THREE.MeshStandardMaterial({ color: 0xf4efe3, roughness: 0.84 });
+    towersGroup.add(makeExtrudedPoly(permitPts, 0.20, 0.01, travertineMat, false));
+
+    // Subtle Blue Architectural Permit Line ('תחום היתר') around the exact plot perimeter
+    const borderPts3D = [...permitPts, permitPts[0]].map(([px, py]) => {
+      const [wx, wz] = mp(px, py);
+      return new THREE.Vector3(wx, 0.225, wz);
+    });
+    const borderLine = new THREE.Line(
+      new THREE.BufferGeometry().setFromPoints(borderPts3D),
+      new THREE.LineBasicMaterial({ color: 0x2653c8, linewidth: 2 })
     );
-    sitePad.position.set(0.5, 0.10, 0.5);
-    sitePad.receiveShadow = true;
-    towersGroup.add(sitePad);
+    towersGroup.add(borderLine);
 
-    // Central & NW Lush Green Courtyard Garden + Terracotta Promenade
-    const pathDisk = new THREE.Mesh(new THREE.CylinderGeometry(6.3, 6.4, 0.09, 32), new THREE.MeshStandardMaterial({ color: 0xdcb992, roughness: 0.88 }));
-    pathDisk.position.set(-4.8, 0.17, -5.2);
-    towersGroup.add(pathDisk);
+    // 3. NW Park Extension Lobe: Northern Parking/Access Strip + Oval Lawn + Sculpted Teardrop Plaza
+    towersGroup.add(makeExtrudedPoly([[254,199],[386,221],[382,242],[250,220]], 0.04, 0.20, new THREE.MeshStandardMaterial({ color: 0x4b5158, roughness: 0.88 }), false));
 
-    const lawnMat = new THREE.MeshStandardMaterial({ color: 0x72b059, roughness: 0.88 });
-    const park1 = new THREE.Mesh(new THREE.CylinderGeometry(5.5, 5.7, 0.13, 32), lawnMat);
-    park1.position.set(-4.8, 0.19, -5.2);
-    park1.receiveShadow = true;
-    towersGroup.add(park1);
+    const lawnMat = new THREE.MeshStandardMaterial({ color: 0x6ead54, roughness: 0.88 });
+    const lawnDarkMat = new THREE.MeshStandardMaterial({ color: 0x5c9b46, roughness: 0.90 });
 
-    const park2 = new THREE.Mesh(new THREE.CylinderGeometry(3.8, 4.0, 0.13, 28), lawnMat);
-    park2.position.set(0.5, 0.19, 0.6);
-    park2.receiveShadow = true;
-    towersGroup.add(park2);
+    // West Oval Park Lawn + Inner Teardrop Seating/Play Island
+    towersGroup.add(makeExtrudedPoly([[268,248],[318,243],[366,256],[375,282],[352,302],[290,298],[263,276]], 0.06, 0.20, lawnMat, true));
+    towersGroup.add(makeExtrudedPoly([[284,272],[314,272],[332,286],[322,297],[288,294],[280,283]], 0.08, 0.22, new THREE.MeshStandardMaterial({ color: 0xe6dfd0, roughness: 0.82 }), true));
 
-    [[-5.2, -5.5, 1.15], [-2.5, -3.6, 0.95], [-7.6, -3.5, 1.05], [-4.8, -8.0, 0.92],
-     [0.5, 0.5, 1.05], [-1.2, 2.2, 0.88], [1.8, -1.0, 0.9], [-12.2, -3.0, 1.0]].forEach(([tx, tz, ts]) => addTree(towersGroup, tx, tz, ts));
+    // Organic Curved Courtyard Lawns Winding Between Buildings 1, 2 & 3
+    towersGroup.add(makeExtrudedPoly([[394,222],[512,203],[516,256],[478,285],[426,286],[392,268]], 0.06, 0.20, lawnMat, true));
+    towersGroup.add(makeExtrudedPoly([[538,196],[668,194],[664,216],[535,212]], 0.05, 0.20, lawnDarkMat, true));
+    towersGroup.add(makeExtrudedPoly([[432,304],[488,298],[530,318],[518,358],[492,356],[484,326],[435,318]], 0.06, 0.20, lawnDarkMat, true));
+    towersGroup.add(makeExtrudedPoly([[548,320],[636,326],[630,360],[542,352]], 0.06, 0.20, lawnMat, true));
+    towersGroup.add(makeExtrudedPoly([[484,376],[514,380],[506,436],[476,432]], 0.06, 0.20, lawnDarkMat, true));
 
-    const ctxMat = new THREE.MeshStandardMaterial({ color: 0xdcd8cf, roughness: 0.92 });
-    [[-10, -22, 11, 5.5, 7], [7, -22, 12, 6.2, 7], [23, -7, 7, 7.2, 11],
-     [23, 8, 7, 6.0, 10], [-5, 22, 12, 5.0, 7], [11, 22, 10, 5.8, 7], [-24, 9, 7, 6.0, 10]].forEach(([cx, cz, cw, ch, cd]) => {
-      const m = new THREE.Mesh(new THREE.BoxGeometry(cw, ch, cd), ctxMat);
-      m.position.set(cx, ch / 2, cz);
-      m.castShadow = true; m.receiveShadow = true;
-      towersGroup.add(m);
+    // Exact Canopy Tree Clusters from Masterplan
+    const treePixels = [
+      // West park lobe trees
+      [266,232,0.9],[292,236,0.95],[322,240,0.9],[350,245,0.95],[360,275,1.0],[342,294,0.88],[265,288,0.95],
+      // Main NW park grove (dense lush cluster NW of Bldg 1)
+      [404,228,1.1],[428,224,1.15],[455,218,1.05],[482,212,1.1],[506,208,1.0],
+      [402,256,1.0],[426,252,1.15],[452,246,1.2],[478,242,1.05],[502,236,0.95],
+      [414,278,0.95],[445,276,1.05],[472,272,1.1],[498,268,0.95],
+      // Central & East courtyard trees between Bldgs 1, 2, 3
+      [408,312,0.9],[436,308,0.95],[470,308,1.0],[504,316,0.95],[545,332,1.05],[572,336,0.95],[616,338,1.0],
+      [496,358,0.9],[494,405,0.95],[462,452,0.9],[490,456,0.95],[532,466,0.9],[560,470,0.95],
+      // Street trees along HaHistadrut & North
+      [660,250,0.85],[652,310,0.85],[644,380,0.85],[636,445,0.85]
+    ];
+    treePixels.forEach(([px, py, sc]) => {
+      const [tx, tz] = mp(px, py);
+      addTree(towersGroup, tx, tz, sc);
     });
 
+    // 4. Real Surrounding Context Buildings ('סביבה': Yeshurun North, 'לא כלול' SW, Neighbor Blocks & East Sports Court)
+    const ctxMat = new THREE.MeshStandardMaterial({ color: 0xd4cfc5, roughness: 0.92 });
+    const addCtxBox = (px, py, pw, pd, h, rotY = SITE_ROT, mat = ctxMat) => {
+      const [cx, cz] = mp(px, py);
+      const m = new THREE.Mesh(new THREE.BoxGeometry(pw / 11.0, h, pd / 11.0), mat);
+      m.position.set(cx, h / 2, cz);
+      m.rotation.y = rotY;
+      m.castShadow = true; m.receiveShadow = true;
+      towersGroup.add(m);
+      return m;
+    };
+
+    // 'לא כלול · להתייחסות בלבד' SW parcel tucked in the L-notch
+    addCtxBox(309, 388, 124, 96, 0.35, SITE_ROT, new THREE.MeshStandardMaterial({ color: 0xbec2c4, roughness: 0.92 }));
+
+    // 'ישורון' (Yeshurun Campus) directly North: long horizontal building with rooftop solar panels + green vaulted canopies
+    addCtxBox(555, 146, 236, 46, 3.1, 0, new THREE.MeshStandardMaterial({ color: 0xdcd8ce, roughness: 0.88 }));
+    addCtxBox(424, 148, 34, 54, 2.8, 0, new THREE.MeshStandardMaterial({ color: 0xebe8e0, roughness: 0.88 }));
+    // Twin sage-green vaulted canopies at Yeshurun West
+    addCtxBox(382, 150, 36, 86, 2.2, 0, new THREE.MeshStandardMaterial({ color: 0x82a68c, roughness: 0.8 }));
+
+    // Existing Netanya apartment blocks South, West (across HaRav Kook), and East (across HaHistadrut)
+    [
+      [295, 502, 108, 72, 4.4], [548, 545, 126, 68, 4.8], [368, 632, 122, 66, 4.6],
+      [142, 195, 96, 110, 5.2], [132, 325, 92, 85, 4.8],  [126, 455, 102, 95, 5.4],
+      [790, 235, 84, 72, 4.2],  [895, 268, 112, 125, 5.0],[778, 515, 76, 68, 4.4], [882, 525, 78, 68, 4.2]
+    ].forEach(([px, py, pw, pd, h]) => addCtxBox(px, py, pw, pd, h, SITE_ROT));
+
+    // Neighborhood Sports Court across HaHistadrut St. East
+    addCtxBox(858, 396, 155, 92, 0.12, SITE_ROT, new THREE.MeshStandardMaterial({ color: 0x8da683, roughness: 0.9 }));
+
+    // 5. BUILD THE 3 REAL ZTLV BUILDINGS (1, 2, 3) WITH AUTHENTIC FACADES & WOOD ROOFTOP PERGOLAS!
     const FH = 0.82;
-    const whiteFrameMat = new THREE.MeshStandardMaterial({ color: 0xf8f7f4, roughness: 0.65 });
+    const whiteCladMat = new THREE.MeshStandardMaterial({ color: 0xf7f6f2, roughness: 0.58 });
+    const woodPergolaMat = new THREE.MeshStandardMaterial({ color: 0xa66c40, roughness: 0.72 });
+    const roofCoreMat = new THREE.MeshStandardMaterial({ color: 0xfbfaf7, roughness: 0.55 });
+    const roofLineMat = new THREE.LineBasicMaterial({ color: 0x8b9094, transparent: true, opacity: 0.65 });
+
+    // Helper to build a ZTLV white portal frame + wood-slatted pergola zone on a building roof
+    const addRoofPergola = (parent, x0, z0, x1, z1, yBase, frameH) => {
+      const pw = x1 - x0, pd = z1 - z0;
+      const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+      const topY = yBase + frameH;
+
+      // Warm wood terrace deck floor
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(pw, 0.10, pd), MAT.balDeck);
+      deck.position.set(cx, yBase + 0.05, cz);
+      deck.receiveShadow = true;
+      parent.add(deck);
+
+      // Perimeter glass railing
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(pw - 0.08, 0.42, pd - 0.08), MAT.glass);
+      rail.position.set(cx, yBase + 0.28, cz);
+      parent.add(rail);
+
+      // White ZTLV outer frame beams & corner posts
+      [[x0 + 0.12, z0 + 0.12],[x1 - 0.12, z0 + 0.12],[x0 + 0.12, z1 - 0.12],[x1 - 0.12, z1 - 0.12]].forEach(([px, pz]) => {
+        const post = new THREE.Mesh(new THREE.BoxGeometry(0.24, frameH, 0.24), whiteCladMat);
+        post.position.set(px, yBase + frameH / 2, pz);
+        post.castShadow = true;
+        parent.add(post);
+      });
+      const bN = new THREE.Mesh(new THREE.BoxGeometry(pw, 0.22, 0.24), whiteCladMat);
+      bN.position.set(cx, topY, z0 + 0.12);
+      const bS = bN.clone(); bS.position.set(cx, topY, z1 - 0.12);
+      const bW = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.22, pd), whiteCladMat);
+      bW.position.set(x0 + 0.12, topY, cz);
+      const bE = bW.clone(); bE.position.set(x1 - 0.12, topY, cz);
+      parent.add(bN, bS, bW, bE);
+
+      // Warm wood pergola slats (matching brown slatted pergolas in ZTLV aerial masterplan!)
+      if (pw >= pd) {
+        for (let sx = x0 + 0.42; sx <= x1 - 0.42; sx += 0.36) {
+          const slat = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.14, pd - 0.24), woodPergolaMat);
+          slat.position.set(sx, topY - 0.02, cz);
+          slat.castShadow = true;
+          parent.add(slat);
+        }
+      } else {
+        for (let sz = z0 + 0.42; sz <= z1 - 0.42; sz += 0.36) {
+          const slat = new THREE.Mesh(new THREE.BoxGeometry(pw - 0.24, 0.14, 0.11), woodPergolaMat);
+          slat.position.set(cx, topY - 0.02, sz);
+          slat.castShadow = true;
+          parent.add(slat);
+        }
+      }
+    };
 
     Object.entries(BLD).forEach(([bKey, cfg]) => {
       const bGroup = new THREE.Group();
-      bGroup.position.set(cfg.pos[0], 0.18, cfg.pos[2]);
+      bGroup.position.set(cfg.pos[0], 0.20, cfg.pos[2]);
+      bGroup.rotation.y = cfg.rot;
 
-      const lobbyH = 1.45;
-      const lobby = new THREE.Mesh(
-        new THREE.BoxGeometry(cfg.w - 0.5, lobbyH, cfg.d - 0.5),
-        new THREE.MeshStandardMaterial({ color: 0x3b4246, roughness: 0.3, emissive: 0xf3d49b, emissiveIntensity: 0.18 })
+      // Double-Height Glazed Lobby with White ZTLV Pilotis Columns
+      const lobbyH = 1.48;
+      const lobbyGlass = new THREE.Mesh(
+        new THREE.BoxGeometry(cfg.w - 0.55, lobbyH, cfg.d - 0.55),
+        new THREE.MeshStandardMaterial({ color: 0x353e44, roughness: 0.25, emissive: 0xf6d496, emissiveIntensity: 0.25 })
       );
-      lobby.position.y = lobbyH / 2;
-      lobby.castShadow = true;
-      bGroup.add(lobby);
+      lobbyGlass.position.y = lobbyH / 2;
+      lobbyGlass.castShadow = true;
+      bGroup.add(lobbyGlass);
 
+      // Floors 1..top
       for (let f = 1; f <= cfg.top; f++) {
-        const isPent = f > cfg.typ;
-        const fw = isPent ? cfg.w * 0.88 : cfg.w;
-        const fd = isPent ? cfg.d * 0.88 : cfg.d;
+        const isTopPH = (f === cfg.top);
+        const isMiniPH = (f > cfg.typ && f < cfg.top);
+
+        // Stepped-back Penthouse geometry matching ZTLV roof footprints!
+        let xMin = -cfg.w / 2, xMax = cfg.w / 2, zMin = -cfg.d / 2, zMax = cfg.d / 2;
+        if (bKey === 'A' && f > cfg.typ) {
+          xMin += (isTopPH ? 2.2 : 1.1); // Deep West penthouse terrace facing park & sea
+        } else if (bKey === 'B' && f > cfg.typ) {
+          xMin += (isTopPH ? 1.6 : 0.8);
+          zMin += (isTopPH ? 1.1 : 0.5);
+        } else if (bKey === 'C' && f > cfg.typ) {
+          xMin += (isTopPH ? 3.2 : 1.4); // Building 3's signature East-shifted PH + huge West terrace!
+        }
+
+        const fw = xMax - xMin, fd = zMax - zMin;
+        const cx = (xMin + xMax) / 2, cz = (zMin + zMax) / 2;
         const y = lobbyH + (f - 0.5) * FH;
 
         const flGroup = new THREE.Group();
-        flGroup.position.y = y;
+        flGroup.position.set(cx, y, cz);
 
+        // Slate-charcoal recessed window core (matches r/p1.jpg & r/p17.jpg!)
         const coreMat = new THREE.MeshStandardMaterial({
-          color: isPent ? 0x2c4b52 : 0x26383f, roughness: 0.32, metalness: 0.25,
-          emissive: new THREE.Color(0xffca7a), emissiveIntensity: (f % 2 === 0 ? 0.10 : 0.04)
+          color: 0x394249, roughness: 0.34, metalness: 0.22,
+          emissive: new THREE.Color(0xffcc80), emissiveIntensity: (f % 2 === 0 ? 0.11 : 0.04)
         });
-        const core = new THREE.Mesh(new THREE.BoxGeometry(fw - 0.26, FH - 0.10, fd - 0.26), coreMat);
+        const core = new THREE.Mesh(new THREE.BoxGeometry(fw - 0.18, FH - 0.10, fd - 0.18), coreMat);
         core.castShadow = true; core.receiveShadow = true;
         flGroup.add(core);
 
+        // Crisp White ZTLV Floor Slab & Punch-Window Corner Panels
         const slabMat = new THREE.MeshStandardMaterial({
-          color: 0xf9f8f4, roughness: 0.52,
+          color: 0xf9f8f5, roughness: 0.50,
           emissive: new THREE.Color(0x000000), emissiveIntensity: 0
         });
-        const slab = new THREE.Mesh(new THREE.BoxGeometry(fw + 0.24, 0.13, fd + 0.24), slabMat);
+        const slab = new THREE.Mesh(new THREE.BoxGeometry(fw + 0.18, 0.13, fd + 0.18), slabMat);
         slab.position.y = -FH / 2 + 0.065;
         slab.castShadow = true;
         flGroup.add(slab);
 
-        const balW = 0.72;
-        const balSlab = new THREE.Mesh(new THREE.BoxGeometry(balW, 0.12, fd * 0.66), MAT.balDeck);
-        balSlab.position.set(-fw / 2 - balW / 2 + 0.1, -FH / 2 + 0.06, 0);
-        flGroup.add(balSlab);
+        // White vertical punch-window cladding panels on East & corners (authentic ZTLV checkerboard rhythm)
+        const cornerW = fw * 0.26, cornerD = fd * 0.28;
+        [[-fw/2 + cornerW/2, -fd/2 + 0.04, cornerW, 0.10],
+         [ fw/2 - cornerW/2, -fd/2 + 0.04, cornerW, 0.10],
+         [-fw/2 + cornerW/2,  fd/2 - 0.04, cornerW, 0.10],
+         [ fw/2 - cornerW/2,  fd/2 - 0.04, cornerW, 0.10],
+         [ fw/2 - 0.04, 0, 0.10, fd * 0.44]].forEach(([px, pz, pw, pd]) => {
+          const clad = new THREE.Mesh(new THREE.BoxGeometry(pw, FH - 0.10, pd), slabMat);
+          clad.position.set(px, 0, pz);
+          flGroup.add(clad);
+        });
 
-        if (f % 2 === 1) {
-          const bush = new THREE.Mesh(new THREE.IcosahedronGeometry(0.19, 0), MAT.plant);
-          bush.position.set(-fw / 2 - balW * 0.65, -FH / 2 + 0.22, fd * 0.24);
-          flGroup.add(bush);
+        // White Cantilevered Balcony Slabs + Clear Glass Balustrades (West & South/North)
+        if (f <= cfg.typ) {
+          const balProj = 0.72;
+          const bSlabW = new THREE.Mesh(new THREE.BoxGeometry(balProj, 0.12, fd * 0.58), slabMat);
+          bSlabW.position.set(-fw / 2 - balProj / 2 + 0.06, -FH / 2 + 0.06, 0);
+          flGroup.add(bSlabW);
+
+          const gRailW = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, fd * 0.58), MAT.glass);
+          gRailW.position.set(-fw / 2 - balProj + 0.10, -FH / 2 + 0.28, 0);
+          flGroup.add(gRailW);
+
+          // Corner South/East white balconies matching r/p1.jpg & clean_p7_0.jpeg
+          const bSlabE = new THREE.Mesh(new THREE.BoxGeometry(balProj * 0.85, 0.12, fd * 0.44), slabMat);
+          bSlabE.position.set(fw / 2 + balProj * 0.42 - 0.06, -FH / 2 + 0.06, 0);
+          flGroup.add(bSlabE);
+          const gRailE = new THREE.Mesh(new THREE.BoxGeometry(0.04, 0.34, fd * 0.44), MAT.glass);
+          gRailE.position.set(fw / 2 + balProj * 0.85 - 0.10, -FH / 2 + 0.28, 0);
+          flGroup.add(gRailE);
+
+          if (f % 3 === 1) {
+            const plant = new THREE.Mesh(new THREE.SphereGeometry(0.17, 7, 6), MAT.plant);
+            plant.position.set(-fw / 2 - balProj * 0.6, -FH / 2 + 0.22, fd * 0.20);
+            flGroup.add(plant);
+          }
         }
 
-        const glassRail = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.34, fd * 0.66), MAT.glass);
-        glassRail.position.set(-fw / 2 - balW + 0.14, -FH / 2 + 0.28, 0);
-        flGroup.add(glassRail);
-
+        // Clean Floor Hitbox
         const hit = new THREE.Mesh(
-          new THREE.BoxGeometry(fw + 1.2, FH, fd + 0.8),
+          new THREE.BoxGeometry(cfg.w + 1.4, FH, cfg.d + 0.9),
           new THREE.MeshBasicMaterial({ visible: false })
         );
         hit.position.y = y;
@@ -1535,28 +1742,60 @@
         towerFloorVisuals[`${bKey}-${f}`] = { group: flGroup, coreMat, slabMat };
       }
 
-      const totalH = lobbyH + cfg.top * FH;
-      [[-cfg.w/2,-cfg.d/2],[cfg.w/2,-cfg.d/2],[-cfg.w/2,cfg.d/2],[cfg.w/2,cfg.d/2],
-       [-cfg.w*0.18,-cfg.d/2],[-cfg.w*0.18,cfg.d/2],[cfg.w*0.2,-cfg.d/2],[cfg.w*0.2,cfg.d/2]].forEach(([cx, cz]) => {
-        const col = new THREE.Mesh(new THREE.BoxGeometry(0.26, totalH + 0.5, 0.26), whiteFrameMat);
-        col.position.set(cx, (totalH + 0.5) / 2, cz);
+      // Full-Height White ZTLV Exoskeleton Columns
+      const typTopY = lobbyH + cfg.typ * FH;
+      const roofY = lobbyH + cfg.top * FH;
+      [[-cfg.w/2,-cfg.d/2],[cfg.w/2,-cfg.d/2],[-cfg.w/2,cfg.d/2],[cfg.w/2,cfg.d/2]].forEach(([cx, cz]) => {
+        const col = new THREE.Mesh(new THREE.BoxGeometry(0.28, typTopY, 0.28), whiteCladMat);
+        col.position.set(cx, typTopY / 2, cz);
         col.castShadow = true;
         bGroup.add(col);
       });
 
-      const crownY = totalH + 0.42;
-      const b1 = new THREE.Mesh(new THREE.BoxGeometry(cfg.w + 0.26, 0.26, 0.26), whiteFrameMat);
-      b1.position.set(0, crownY, -cfg.d / 2);
-      const b2 = b1.clone(); b2.position.set(0, crownY, cfg.d / 2);
-      const b3 = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.26, cfg.d + 0.26), whiteFrameMat);
-      b3.position.set(-cfg.w / 2, crownY, 0);
-      const b4 = b3.clone(); b4.position.set(cfg.w / 2, crownY, 0);
-      bGroup.add(b1, b2, b3, b4);
+      // Authentic Building-Specific ZTLV Stepped White Roof + Wood-Slatted Pergolas (from site_grid.jpg!)
+      if (bKey === 'A') {
+        // Building 1: White stepped East/Center roof + inner core parapet + West, SW & NE wood pergolas
+        const rCore = new THREE.Mesh(new THREE.BoxGeometry(cfg.w - 2.2, 0.34, cfg.d - 1.2), roofCoreMat);
+        rCore.position.set(1.1, roofY + 0.17, 0);
+        rCore.castShadow = true; bGroup.add(rCore);
+        const mech = new THREE.Mesh(new THREE.BoxGeometry(4.4, 0.42, 3.6), roofCoreMat);
+        mech.position.set(0.9, roofY + 0.52, 0);
+        mech.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(4.4, 0.42, 3.6)), roofLineMat));
+        bGroup.add(mech);
 
-      for (let lx = -cfg.w / 2 + 0.9; lx < cfg.w / 2 - 0.5; lx += 0.78) {
-        const lv = new THREE.Mesh(new THREE.BoxGeometry(0.11, 0.11, cfg.d), whiteFrameMat);
-        lv.position.set(lx, crownY, 0);
-        bGroup.add(lv);
+        const phBaseY = lobbyH + cfg.typ * FH;
+        addRoofPergola(bGroup, -cfg.w/2 - 0.2, -cfg.d/2 + 0.2, -cfg.w/2 + 2.25, cfg.d/2 - 0.2, phBaseY, 2 * FH + 0.34);
+        addRoofPergola(bGroup, -cfg.w/2 + 2.25, cfg.d/2 - 1.5,  cfg.w/2 - 0.4,  cfg.d/2 + 0.2, phBaseY, 2 * FH + 0.34);
+        addRoofPergola(bGroup, -0.4, -cfg.d/2 - 0.25, cfg.w/2 - 0.2, -cfg.d/2 + 0.9, phBaseY, 2 * FH + 0.34);
+
+      } else if (bKey === 'B') {
+        // Building 2: White stepped SE/Center roof + North, West & SW wood pergolas
+        const rCore = new THREE.Mesh(new THREE.BoxGeometry(cfg.w - 1.6, 0.34, cfg.d - 1.4), roofCoreMat);
+        rCore.position.set(0.8, roofY + 0.17, 0.5);
+        rCore.castShadow = true; bGroup.add(rCore);
+        const mech = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.42, 3.6), roofCoreMat);
+        mech.position.set(0.7, roofY + 0.52, 0.4);
+        mech.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(3.8, 0.42, 3.6)), roofLineMat));
+        bGroup.add(mech);
+
+        const phBaseY = lobbyH + cfg.typ * FH;
+        addRoofPergola(bGroup, -cfg.w/2 - 0.2, -cfg.d/2 + 0.9, -cfg.w/2 + 1.65, cfg.d/2 - 0.2, phBaseY, 2 * FH + 0.34);
+        addRoofPergola(bGroup, -cfg.w/2 + 0.2, -cfg.d/2 - 0.2,  cfg.w/2 - 0.3, -cfg.d/2 + 1.05, phBaseY, 2 * FH + 0.34);
+
+      } else if (bKey === 'C') {
+        // Building 3: Boutique 9F — East white roof slab + massive West/North/South C-shaped wood pergola inside white ZTLV portal!
+        const rCore = new THREE.Mesh(new THREE.BoxGeometry(cfg.w - 3.2, 0.36, cfg.d - 2.2), roofCoreMat);
+        rCore.position.set(1.6, roofY + 0.18, 0);
+        rCore.castShadow = true; bGroup.add(rCore);
+        const mech = new THREE.Mesh(new THREE.BoxGeometry(2.6, 0.38, 5.2), roofCoreMat);
+        mech.position.set(1.5, roofY + 0.50, 0);
+        mech.add(new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.6, 0.38, 5.2)), roofLineMat));
+        bGroup.add(mech);
+
+        const phBaseY = lobbyH + cfg.typ * FH;
+        addRoofPergola(bGroup, -cfg.w/2 - 0.15, -cfg.d/2 + 1.1, -cfg.w/2 + 3.25, cfg.d/2 - 1.1, phBaseY, 2 * FH + 0.36);
+        addRoofPergola(bGroup, -cfg.w/2 - 0.15, -cfg.d/2 - 0.15, cfg.w/2 - 0.15, -cfg.d/2 + 1.15, phBaseY, 2 * FH + 0.36);
+        addRoofPergola(bGroup, -cfg.w/2 - 0.15,  cfg.d/2 - 1.15, cfg.w/2 - 0.15,  cfg.d/2 + 0.15, phBaseY, 2 * FH + 0.36);
       }
 
       towersGroup.add(bGroup);
@@ -2227,7 +2466,17 @@
       seaEl.className = 'compass-pill sea';
       seaEl.textContent = T().compassW;
       overlay.appendChild(seaEl);
-      anchors3D.push({ el: seaEl, pos: new THREE.Vector3(-18, 1.5, 0) });
+      anchors3D.push({ el: seaEl, pos: new THREE.Vector3(-23, 1.2, -3) });
+
+      // Real Surrounding Street Name Pills (positioned cleanly on open street segments in North-UP view)
+      [[T().stHist, 725, 470],[T().stKook, 214, 250],[T().stAnd, 480, 68]].forEach(([sTxt, px, py]) => {
+        const stEl = document.createElement('div');
+        stEl.className = 'compass-pill';
+        stEl.textContent = sTxt;
+        overlay.appendChild(stEl);
+        const [sx, sz] = mp(px, py);
+        anchors3D.push({ el: stEl, pos: new THREE.Vector3(sx, 0.6, sz) });
+      });
 
     } else if (S.stage === 'slice') {
       const lay = FLOOR_LAYOUTS[S.bld][String(S.floor)];
@@ -2290,8 +2539,9 @@
 
     if (newStage === 'towers') {
       controls.enabled = true;
-      controls.minDistance = 12; controls.maxDistance = 85;
-      flyCamera([-26, 22, 29], [0, 7.2, 0], 1.0);
+      controls.minDistance = 12; controls.maxDistance = 92;
+      // North-UP elevated architectural perspective matching the ZTLV 'סביבה + העמדה' masterplan orientation!
+      flyCamera([-1.5, 31, 33], [-0.5, 4.2, -1.5], 1.0);
       refreshTowerFloorHighlights();
     } else if (newStage === 'slice') {
       controls.enabled = true;
@@ -2565,10 +2815,13 @@
     // Stage Top Controls
     $('towerViewSwitch').style.display = (S.stage === 'towers') ? 'inline-flex' : 'none';
     $('btnView3D').textContent = t.v3D;
+    $('btnViewPlan').textContent = t.vPlan;
     $('btnViewDusk').textContent = t.vDusk;
     $('btnView3D').classList.toggle('active', S.towerVisualMode === '3d');
+    $('btnViewPlan').classList.toggle('active', S.towerVisualMode === 'plan');
     $('btnViewDusk').classList.toggle('active', S.towerVisualMode === 'dusk');
     $('duskView').classList.toggle('show', S.stage === 'towers' && S.towerVisualMode === 'dusk');
+    $('planView').classList.toggle('show', S.stage === 'towers' && S.towerVisualMode === 'plan');
     if (S.stage === 'towers' && S.towerVisualMode === 'dusk') drawDuskOverlay();
 
     $('btnToggleFS').textContent = S.fullscreen ? t.fsExit : t.fsEnter;
@@ -2728,7 +2981,8 @@
   $('stepBtn2').onclick = () => setStage('apt');
   $('stepBtn3').onclick = () => setStage('fit');
 
-  $('btnView3D').onclick = () => { S.towerVisualMode = '3d'; renderUI(); rebuildOverlays(); };
+  $('btnView3D').onclick   = () => { S.towerVisualMode = '3d';   renderUI(); rebuildOverlays(); };
+  $('btnViewPlan').onclick = () => { S.towerVisualMode = 'plan'; renderUI(); rebuildOverlays(); };
   $('btnViewDusk').onclick = () => { S.towerVisualMode = 'dusk'; renderUI(); rebuildOverlays(); };
 
   $('btnLang').onclick = () => {
