@@ -2540,8 +2540,8 @@
     if (newStage === 'towers') {
       controls.enabled = true;
       controls.minDistance = 12; controls.maxDistance = 92;
-      // North-UP elevated architectural perspective matching the ZTLV 'סביבה + העמדה' masterplan orientation!
-      flyCamera([-1.5, 31, 33], [-0.5, 4.2, -1.5], 1.0);
+      // Elevated SW-to-NE architectural view: North-up orientation with all 3 ZTLV buildings & park 100% unobstructed!
+      flyCamera([-15.5, 31, 24.5], [0.5, 5.0, -1.0], 1.0);
       refreshTowerFloorHighlights();
     } else if (newStage === 'slice') {
       controls.enabled = true;
