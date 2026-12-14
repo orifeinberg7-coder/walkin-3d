@@ -199,13 +199,64 @@
     box-shadow: var(--shadow-md);
   }
 
-  /* Post-Interview Upgrade: Zero-Friction Mode Banner + AI Natural-Language Apartment Search */
+  /* Hero 1-Click Name & Phone Form */
+  .hero-lead-card {
+    margin-top: 18px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(14px);
+    color: var(--ink);
+    border-radius: 18px;
+    padding: 12px 14px;
+    max-width: 720px;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28);
+    border: 1.5px solid rgba(255, 255, 255, 0.7);
+  }
+  .hlc-lbl {
+    font-size: 12px; font-weight: 800; color: var(--teal-deep);
+    margin-bottom: 8px; display: flex; align-items: center; gap: 7px;
+  }
+  .hlc-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .lead-inp {
+    flex: 1; min-width: 150px;
+    border: 1.5px solid rgba(18, 42, 45, 0.18);
+    background: #fff; color: var(--ink);
+    font: inherit; font-size: 13.5px; font-weight: 600;
+    padding: 9px 13px; border-radius: 11px; outline: none;
+  }
+  .lead-inp:focus { border-color: var(--teal); box-shadow: 0 0 0 3px rgba(23,118,124,0.14); }
+  .lead-inp.tel { direction: ltr; text-align: start; }
+  .lead-submit-btn {
+    border: 0; background: var(--accent); color: #fff;
+    font-weight: 800; font-size: 13.5px;
+    padding: 10px 18px; border-radius: 11px;
+    white-space: nowrap; transition: transform 0.14s, filter 0.14s;
+  }
+  .lead-submit-btn:hover { transform: translateY(-1px); filter: brightness(1.05); }
+
+  /* Post-Interview Upgrade: Zero-Friction Phone Input Bar + Mode Toggle */
   .post-form-bar {
     display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    background: #ffffff; border: 1.5px solid rgba(23, 118, 124, 0.22);
-    border-radius: 16px; padding: 10px 15px; margin-bottom: 12px;
+    background: #ffffff; border: 1.5px solid rgba(23, 118, 124, 0.26);
+    border-radius: 16px; padding: 11px 15px; margin-bottom: 12px;
     box-shadow: 0 6px 20px rgba(12, 42, 46, 0.06);
   }
+  .pf-form-inline { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex: 1; }
+  .pf-step-tag {
+    background: #e6f4ec; color: var(--ok); font-size: 11.5px; font-weight: 800;
+    padding: 5px 10px; border-radius: 999px; white-space: nowrap;
+  }
+  .pf-saved-pill {
+    display: none; align-items: center; gap: 9px; font-size: 13px; flex-wrap: wrap;
+  }
+  .pf-saved-pill.show { display: inline-flex; }
+  .pf-edit-btn {
+    border: 1px solid var(--line); background: var(--surface-soft); color: var(--ink);
+    font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  }
+  .fit-contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 10px;
+  }
+  .fit-contact-grid .lead-inp { min-width: 0; padding: 8px 10px; font-size: 12.5px; }
   .pf-status { display: flex; align-items: center; gap: 10px; font-size: 13px; }
   .pf-dot {
     width: 10px; height: 10px; border-radius: 50%; background: var(--ok);
@@ -853,6 +904,14 @@
       <button class="btn-hero-main" id="btnHero3D">כניסה לחוויית 3D ובחירת דירה ←</button>
       <a class="btn-hero-sec" href="#pick" id="btnHeroScroll">צפייה בקומות ודירות ↓</a>
     </div>
+    <div class="hero-lead-card">
+      <div class="hlc-lbl" id="heroLeadLbl">⚡ שלב 1 (0 חיכוך): השאירו שם וטלפון ופתחו מיד סיור 3D ומחירים</div>
+      <div class="hlc-row">
+        <input type="text" class="lead-inp" id="heroNameInp" placeholder="שם מלא (למשל: דניאל כהן)">
+        <input type="tel" class="lead-inp tel" id="heroPhoneInp" placeholder="052-481-9204">
+        <button type="button" class="lead-submit-btn" id="btnHeroLeadGo">שמור וכנס לסיור 3D ←</button>
+      </div>
+    </div>
   </div>
   <span class="hero-credit" id="heroCredit">הדמיות: מתוך מצגת הפרויקט</span>
 </section>
@@ -872,18 +931,23 @@
       </div>
     </div>
 
-    <!-- Post-Interview Flow Strip: Zero-Friction Post-Form Capture OR Sales Office Showroom Mode -->
+    <!-- Post-Interview Flow Strip: Live 1-Click Name & Phone Input -> Syncs to bmby CRM -->
     <div class="post-form-bar">
-      <div class="pf-status">
+      <div class="pf-form-inline" id="pfFormRow">
+        <span class="pf-step-tag" id="pfStepTag">⚡ קליטת ליד מהירה (0 חיכוך)</span>
+        <input type="text" class="lead-inp" id="topNameInp" placeholder="שם מלא" style="max-width:185px;padding:7px 11px;font-size:13px;">
+        <input type="tel" class="lead-inp tel" id="topPhoneInp" placeholder="052-481-9204" style="max-width:175px;padding:7px 11px;font-size:13px;">
+        <button type="button" class="lead-submit-btn" id="btnTopLeadSave" style="padding:7px 15px;font-size:12.5px;">שמור ב-CRM ←</button>
+      </div>
+      <div class="pf-saved-pill" id="pfSavedPill">
         <span class="pf-dot"></span>
-        <div>
-          <strong id="pfLeadStatus">✓ ליד נקלט ב־0 חיכוך (דניאל כהן · 052-XXX-XXXX)</strong>
-          <span style="color:var(--muted);margin-inline-start:6px;" id="pfLeadHint">כל צפייה בקומה ובדירה מתועדת אוטומטית ב-CRM בלי לחסום את הליד</span>
-        </div>
+        <strong id="pfLeadStatus"></strong>
+        <span style="color:var(--muted);font-size:12.5px;" id="pfLeadHint"></span>
+        <button type="button" class="pf-edit-btn" id="btnEditLead">עריכת טלפון</button>
       </div>
       <div class="pf-modes" role="group">
-        <button class="pf-mode-btn active" id="btnModePostForm">מסע לקוח אחרי השארת פרטים</button>
-        <button class="pf-mode-btn" id="btnModeShowroom">מסך הצגה במשרד המכירות</button>
+        <button class="pf-mode-btn active" id="btnModePostForm">אחרי טופס (Post-Lead)</button>
+        <button class="pf-mode-btn" id="btnModeShowroom">חדר מכירות (Showroom)</button>
       </div>
     </div>
 
@@ -1034,6 +1098,14 @@
             <div class="q-grid2">
               <button class="q-pill sel" data-q="tr" data-v="phys" id="trPhys">משרד מכירות · ה׳ 17:00</button>
               <button class="q-pill" data-q="tr" data-v="vid" id="trVid">סיור זום · ו׳ 10:30</button>
+            </div>
+          </div>
+
+          <div class="q-group">
+            <div class="q-title" id="qContactLbl">פרטי התקשרות לוואטסאפ ותיאום:</div>
+            <div class="fit-contact-grid">
+              <input type="text" class="lead-inp" id="fitNameInp" placeholder="שם מלא">
+              <input type="tel" class="lead-inp tel" id="fitPhoneInp" placeholder="052-481-9204">
             </div>
           </div>
 
@@ -1271,7 +1343,13 @@
         ['בניין 3 בוטיק (9 קומות)', 'building 3 boutique']
       ],
       aiJump: 'לסיור 3D ←',
-      behTitle: 'טלמטריית 3D פסיבית (ללא שאלון חוסם):'
+      behTitle: 'טלמטריית 3D פסיבית (ללא שאלון חוסם):',
+      heroLeadLbl: '⚡ שלב 1 (0 חיכוך): השאירו שם וטלפון ופתחו מיד סיור 3D ומחירים',
+      namePh: 'שם מלא (למשל: דניאל כהן)', phonePh: 'טלפון נייד (052-481-9204)',
+      heroLeadBtn: 'שמור וכנס לסיור 3D ←',
+      pfStepTag: '⚡ השארת טלפון מהירה (0 חיכוך):',
+      topLeadBtn: 'שמור ב-bmby ←', editLeadBtn: 'שינוי טלפון',
+      qContactLbl: '4. שם וטלפון לשליחת תוכנית הדירה בוואטסאפ:'
     },
     en: {
       docTitle: 'WalkIn | Interactive 3D Home Explorer',
@@ -1362,7 +1440,13 @@
         ['Boutique Building 3 (9F)', 'building 3 boutique']
       ],
       aiJump: 'Tour in 3D →',
-      behTitle: 'Passive 3D Behavioral Telemetry (No Gate):'
+      behTitle: 'Passive 3D Behavioral Telemetry (No Gate):',
+      heroLeadLbl: '⚡ Step 1 (Zero Friction): Enter Name & Phone to Unlock 3D Tour & Prices',
+      namePh: 'Full Name (e.g. Daniel Cohen)', phonePh: 'Mobile Phone (052-481-9204)',
+      heroLeadBtn: 'Save & Launch 3D Tour →',
+      pfStepTag: '⚡ 1-Click Phone Capture (0 Friction):',
+      topLeadBtn: 'Save to bmby →', editLeadBtn: 'Edit Phone',
+      qContactLbl: '4. Name & Mobile for WhatsApp Floorplan:'
     }
   };
 
@@ -1385,6 +1469,9 @@
     eq: 'e3', tm: 't1', tr: 'phys',
     aiQuery: '',
     aiMatches: [],
+    leadSaved: false,
+    leadName: '',
+    leadPhone: '',
     beh: { floorsViewed: 1, unitsToured: 1, roomsClicked: 0, aiSearches: 0 }
   };
 
@@ -2984,8 +3071,10 @@
     $('devPrice').innerHTML = `<span class="ltr">${pr.str}</span>`;
     $('devEq').innerHTML = `<span class="ltr">${eqText}</span> ${eqFits ? '✓' : '⚠'}`;
     $('devTour').textContent = S.tr === 'phys' ? T().trPhys : T().trVid;
-    $('devPipeCur').textContent = S.lang === 'he' ? `🟢 דניאל כהן (טיפוס ${a.t} · קומה ${f})` : `🟢 Daniel Cohen (Type ${a.t} · Floor ${f})`;
-    $('devLeadName').innerHTML = S.lang === 'he' ? `דניאל כהן · <span class="ltr">052-XXX-XXXX</span>` : `Daniel Cohen · <span class="ltr">052-XXX-XXXX</span>`;
+    const dispName = S.leadName || (S.lang === 'he' ? 'דניאל כהן' : 'Daniel Cohen');
+    const dispPhone = S.leadPhone || '052-481-9204';
+    $('devPipeCur').textContent = S.lang === 'he' ? `🟢 ${dispName} (טיפוס ${a.t} · קומה ${f})` : `🟢 ${dispName} (Type ${a.t} · Floor ${f})`;
+    $('devLeadName').innerHTML = `${dispName} · <span class="ltr">${dispPhone}</span>`;
     $('behTitle').textContent = T().behTitle;
     $('behTrail').textContent = S.lang === 'he'
       ? `${S.beh.floorsViewed} קומות נצפו · ${S.beh.unitsToured} דירות ב־3D · ${S.beh.roomsClicked} חדרים · ${S.beh.aiSearches} חיפושי AI`
@@ -3012,12 +3101,35 @@
     $('btnHeroScroll').textContent = t.heroScroll;
     $('heroCredit').textContent = t.heroCredit;
 
-    // Section Head, Post-Form Mode Strip & AI Search
+    // Section Head, 1-Click Phone Input Strip & AI Search
+    $('heroLeadLbl').textContent = t.heroLeadLbl;
+    $('heroNameInp').placeholder = t.namePh;
+    $('heroPhoneInp').placeholder = t.phonePh;
+    $('btnHeroLeadGo').textContent = t.heroLeadBtn;
+
     $('pickSecTitle').textContent = t.pickTitle;
     $('pickSecSub').textContent = t.pickSub;
     $('sLbl1').textContent = t.s1; $('sLbl2').textContent = t.s2; $('sLbl3').textContent = t.s3;
-    $('pfLeadStatus').textContent = S.flowMode === 'post' ? t.pfPostStatus : t.pfShowStatus;
-    $('pfLeadHint').textContent   = S.flowMode === 'post' ? t.pfPostHint   : t.pfShowHint;
+    $('pfStepTag').textContent = t.pfStepTag;
+    $('topNameInp').placeholder = t.namePh;
+    $('topPhoneInp').placeholder = t.phonePh;
+    $('btnTopLeadSave').textContent = t.topLeadBtn;
+    $('btnEditLead').textContent = t.editLeadBtn;
+    $('qContactLbl').textContent = t.qContactLbl;
+    $('fitNameInp').placeholder = t.namePh;
+    $('fitPhoneInp').placeholder = t.phonePh;
+
+    const showForm = (S.flowMode === 'post' && !S.leadSaved);
+    $('pfFormRow').style.display = showForm ? 'flex' : 'none';
+    $('pfSavedPill').classList.toggle('show', !showForm);
+    $('btnEditLead').style.display = (S.flowMode === 'post' && S.leadSaved) ? '' : 'none';
+
+    const curName = S.leadName || (S.lang === 'he' ? 'דניאל כהן' : 'Daniel Cohen');
+    const curPhone = S.leadPhone || '052-481-9204';
+    $('pfLeadStatus').textContent = S.flowMode === 'post'
+      ? (S.lang === 'he' ? `✓ נשמר ב-bmby (${curName} · ${curPhone})` : `✓ Saved to bmby (${curName} · ${curPhone})`)
+      : t.pfShowStatus;
+    $('pfLeadHint').textContent = S.flowMode === 'post' ? t.pfPostHint : t.pfShowHint;
     $('btnModePostForm').textContent = t.modePostBtn;
     $('btnModeShowroom').textContent = t.modeShowBtn;
     $('btnModePostForm').classList.toggle('active', S.flowMode === 'post');
@@ -3218,6 +3330,28 @@
   $('stepBtn2').onclick = () => setStage('apt');
   $('stepBtn3').onclick = () => setStage('fit');
 
+  function syncLeadInputs(nameVal, phoneVal, markSaved = true) {
+    S.leadName = (nameVal || '').trim() || (S.lang === 'he' ? 'דניאל כהן' : 'Daniel Cohen');
+    S.leadPhone = (phoneVal || '').trim() || '052-481-9204';
+    if (markSaved) S.leadSaved = true;
+    ['heroNameInp','topNameInp','fitNameInp'].forEach(id => { if ($(id)) $(id).value = S.leadName; });
+    ['heroPhoneInp','topPhoneInp','fitPhoneInp'].forEach(id => { if ($(id)) $(id).value = S.leadPhone; });
+    renderUI();
+  }
+
+  $('btnHeroLeadGo').onclick = () => {
+    syncLeadInputs($('heroNameInp').value, $('heroPhoneInp').value, true);
+    $('pick').scrollIntoView({ behavior: 'smooth' });
+  };
+  $('btnTopLeadSave').onclick = () => {
+    syncLeadInputs($('topNameInp').value, $('topPhoneInp').value, true);
+  };
+  $('btnEditLead').onclick = () => {
+    S.leadSaved = false;
+    renderUI();
+    setTimeout(() => $('topPhoneInp').focus(), 30);
+  };
+
   $('btnModePostForm').onclick = () => { S.flowMode = 'post'; renderUI(); };
   $('btnModeShowroom').onclick = () => { S.flowMode = 'showroom'; renderUI(); };
 
@@ -3322,7 +3456,13 @@
       updateCRMAndFit();
     };
   });
-  $('btnBookNow').onclick = () => { $('bookSuccess').style.display = 'block'; updateCRMAndFit(); };
+  $('btnBookNow').onclick = () => {
+    if ($('fitNameInp').value || $('fitPhoneInp').value) {
+      syncLeadInputs($('fitNameInp').value, $('fitPhoneInp').value, true);
+    }
+    $('bookSuccess').style.display = 'block';
+    updateCRMAndFit();
+  };
 
   $('btnDev').onclick = () => $('devDrawer').classList.toggle('open');
   $('btnCloseDev').onclick = () => $('devDrawer').classList.remove('open');
