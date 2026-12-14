@@ -907,6 +907,8 @@
   .wa-msg.in { background: #fff; align-self: flex-start; }
   .wa-msg.out { background: #dcf8c6; align-self: flex-end; }
   .wa-msg small { display: block; font-size: 10px; color: #667781; margin-top: 3px; text-align: end; }
+  /* The 3D tour is not on the main page. It opens full screen from the "Take a tour" buttons. */
+  body:not(.fs-mode) #pick, #btnHeroScroll { display: none !important; }
 </style>
 </head>
 <body class="gate-open">
@@ -934,7 +936,7 @@
     <div class="lg-card">
       <span class="lg-eyebrow" id="lgEyebrow">מתחם ההסתדרות · 3 בניינים · 182 דירות</span>
       <h1 class="lg-title" id="lgTitle">השאירו פרטים לכניסה לסיור</h1>
-      <p class="lg-next-sentence" id="lgNextSentence">מיד לאחר השארת הפרטים תעברו ישירות לסיור תלת־ממד אינטראקטיבי בבניינים, בקומות ובדירות המרוהטות — עם חיפוש AI ותיאום ביקור.</p>
+      <p class="lg-next-sentence" id="lgNextSentence">לאחר השארת הפרטים תגיעו לעמוד הפרויקט. משם אפשר לצאת לסיור תלת־ממד בדירה ולתאם ביקור.</p>
 
       <form class="lg-form" id="leadGateForm">
         <div class="lg-field">
@@ -945,7 +947,7 @@
           <label for="gatePhoneInp" id="lgPhoneLbl">טלפון נייד</label>
           <input type="tel" class="lg-inp tel" id="gatePhoneInp" placeholder="052-481-9204" autocomplete="tel">
         </div>
-        <button type="submit" class="lg-submit" id="btnGateSubmit">המשך לסיור 3D בדירות ←</button>
+        <button type="submit" class="lg-submit" id="btnGateSubmit">המשך לעמוד הפרויקט ←</button>
       </form>
     </div>
   </div>
@@ -968,7 +970,7 @@
     </div>
   </a>
   <div class="nav-actions">
-    <button class="nav-cta-3d" id="btnNav3D">✦ כניסה לסיור 3D מלא</button>
+    <button class="nav-cta-3d" id="btnNav3D">✦ קחו סיור</button>
     <button class="nav-pill" id="btnLang">EN</button>
     <button class="nav-pill" id="btnDev">
       <span id="lblDevBtn">תצוגת יזם</span>
@@ -984,7 +986,7 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v15"/><path d="M15 4l5 2.5v12.5L15 21"/><circle cx="12" cy="12.5" r="1"/></svg>
       <span class="ltr" id="heroBadgeTxt">WalkIn 3D</span>
     </div>
-    <h1 id="heroH1">WalkIn<span>בוחרים קומה, נכנסים לדירה ב־3D ומתאמים ביקור</span></h1>
+    <h1 id="heroH1">WalkIn<span>נכנסים לדירה ב־3D ומתאמים ביקור</span></h1>
     <div class="hero-facts">
       <div><b>3</b><small id="hf1">בניינים</small></div>
       <div><b>182</b><small id="hf2">דירות</small></div>
@@ -992,7 +994,7 @@
       <div><b>33</b><small id="hf4">דגמי דירות</small></div>
     </div>
     <div class="hero-btns">
-      <button class="btn-hero-main" id="btnHero3D">כניסה לחוויית 3D ובחירת דירה ←</button>
+      <button class="btn-hero-main" id="btnHero3D">קחו סיור ←</button>
       <a class="btn-hero-sec" href="#pick" id="btnHeroScroll">צפייה בקומות ודירות ↓</a>
     </div>
   </div>
@@ -1008,9 +1010,8 @@
         <p class="sec-sub" id="pickSecSub">שלושה שלבים פשוטים: בוחרים קומה על הבניין, רואים את מבנה הקומה האמיתי ב־3D, ונכנסים לסיור מרוהט בדירה.</p>
       </div>
       <div class="inline-steps" role="tablist">
-        <button class="istep active" id="stepBtn1"><span class="n">1</span><span id="sLbl1">בניין וקומה</span></button>
-        <button class="istep" id="stepBtn2"><span class="n">2</span><span id="sLbl2">סיור 3D בדירה</span></button>
-        <button class="istep" id="stepBtn3"><span class="n">3</span><span id="sLbl3">התאמה ותיאום</span></button>
+        <button class="istep active" id="stepBtn2"><span class="n">1</span><span id="sLbl2">סיור 3D בדירה</span></button>
+        <button class="istep" id="stepBtn3"><span class="n">2</span><span id="sLbl3">התאמה ותיאום</span></button>
       </div>
     </div>
 
@@ -1117,7 +1118,6 @@
 
         <!-- PANE 2: 3D FURNISHED APARTMENT GUIDE -->
         <div id="paneApt" class="hidden">
-          <button class="back-btn" id="btnBackSlice">→ חזרה לתוכנית הקומה ב־3D</button>
           <div class="kicker" id="apKicker">בניין 1 · קומה 6 · דרום-מערב</div>
           <h3 class="panel-title" id="apTitle">5 חדרים · טיפוס C</h3>
           <p class="panel-sub" id="apSub">לחצו על שם חדר במודל או הפעילו סיור מודרך ב־3D.</p>
@@ -1334,14 +1334,14 @@
     he: {
       docTitle: 'WalkIn | סיור 3D חכם ובחירת דירה',
       navTitle: 'WalkIn · חוויית רכישה בתלת־ממד', navSub: 'בחירת קומה, סיור 3D מרוהט והתאמה מיידית',
-      nav3D: '✦ כניסה לסיור 3D מלא', devBtn: 'WalkIn CRM',
+      nav3D: '✦ קחו סיור', devBtn: 'WalkIn CRM',
       heroBadge: 'WalkIn 3D · חדר מכירות דיגיטלי',
-      heroH1: 'WalkIn<span>בוחרים קומה, נכנסים לדירה ב־3D ומתאמים ביקור</span>',
+      heroH1: 'WalkIn<span>נכנסים לדירה ב־3D ומתאמים ביקור</span>',
       hf1: 'בניינים במתחם', hf2: 'דירות למכירה', hf3: 'חדרים ופנטהאוזים', hf4: 'דגמי 3D אמיתיים',
-      hero3D: 'כניסה לחוויית WalkIn 3D ←', heroScroll: 'צפייה בקומות ודירות ↓',
+      hero3D: 'קחו סיור ←', heroScroll: 'צפייה בקומות ודירות ↓',
       heroCredit: 'מופעל על ידי WalkIn · חוויית סיור ותיאום 24/7',
-      pickTitle: 'בחרו בניין, קומה ודירה בתלת־ממד',
-      pickSub: 'שלושה שלבים פשוטים: בוחרים קומה על הבניין, רואים את מבנה הקומה האמיתי ב־3D, ונכנסים לסיור מרוהט בדירה.',
+      pickTitle: 'מצאו דירה וצאו לסיור בתלת־ממד',
+      pickSub: 'חפשו דירה בשפה חופשית, או היכנסו ישר לסיור בדירה לדוגמה.',
       s1: 'בניין וקומה', s2: 'סיור 3D בדירה', s3: 'התאמה ותיאום',
       v3D: 'מודל 3D אינטראקטיבי', vPlan: 'תוכנית העמדה', vDusk: 'הדמיית ערב',
       stHist: 'רח׳ ההסתדרות', stKook: 'רח׳ הרב קוק', stAnd: 'רח׳ אנדריוס',
@@ -1363,7 +1363,7 @@
       goFit: 'המשך להתאמה ותיאום ←',
       show2D: 'תוכנית 2D מקורית', blueprintFloor: 'שרטוט על הרצפה',
       backApt: '→ חזרה לסיור בדירה',
-      ftKicker: 'שלב 3 מתוך 3 · בדיקה מהירה', ftTitle: 'התאמה ותיאום ביקור',
+      ftKicker: 'שלב 2 מתוך 2 · בדיקה מהירה', ftTitle: 'התאמה ותיאום ביקור',
       q1: '1. הון עצמי זמין', q2: '2. מתי מתכננים לרכוש?', q3: '3. איך נוח לכם להכיר את הדירה?',
       tm1: '0–3 חודשים', tm2: '3–6 חודשים', tm3: 'רק מתרשמים',
       trPhys: 'משרד מכירות · ה׳ 17:00', trVid: 'סיור זום · ו׳ 10:30',
@@ -1426,10 +1426,10 @@
       lgShowroomBtn: 'מצב חדר מכירות (ללא טופס)',
       lgEyebrow: 'מתחם ההסתדרות · 3 בניינים · 182 דירות',
       lgTitle: 'השאירו פרטים לכניסה לסיור',
-      lgNextSentence: 'מיד לאחר השארת הפרטים תעברו ישירות לסיור תלת־ממד אינטראקטיבי בבניינים, בקומות ובדירות המרוהטות — עם חיפוש AI ותיאום ביקור.',
+      lgNextSentence: 'לאחר השארת הפרטים תגיעו לעמוד הפרויקט. משם אפשר לצאת לסיור תלת־ממד בדירה ולתאם ביקור.',
       lgNameLbl: 'שם מלא',
       lgPhoneLbl: 'מספר טלפון נייד',
-      lgSubmitBtn: 'המשך לסיור 3D בדירות ←',
+      lgSubmitBtn: 'המשך לעמוד הפרויקט ←',
       lgFoot: 'מופעל על ידי WalkIn · הפרטים נשמרים מיידית ב-bmby CRM ופותחים גישה מלאה לסיור',
       namePh: 'למשל: דניאל כהן', phonePh: '052-481-9204',
       editLeadBtn: '← מסך טופס ראשון',
@@ -1438,14 +1438,14 @@
     en: {
       docTitle: 'WalkIn | Interactive 3D Home Explorer',
       navTitle: 'WalkIn · 3D Digital Sales Gallery', navSub: '3D Floor Picker, Furnished Walkthrough & Instant Fit',
-      nav3D: '✦ Launch Fullscreen 3D', devBtn: 'WalkIn CRM',
+      nav3D: '✦ Take a Tour', devBtn: 'WalkIn CRM',
       heroBadge: 'WalkIn 3D · Digital Sales Gallery',
-      heroH1: 'WalkIn<span>Pick Your Floor, Tour Inside in 3D & Book a Visit</span>',
+      heroH1: 'WalkIn<span>Tour the apartment in 3D and book a visit</span>',
       hf1: 'Buildings', hf2: 'Residences', hf3: 'Rooms & Penthouses', hf4: 'Real 3D Layouts',
-      hero3D: 'Enter WalkIn 3D Experience →', heroScroll: 'Browse Floors & Units ↓',
+      hero3D: 'Take a Tour →', heroScroll: 'Browse Floors & Units ↓',
       heroCredit: 'Powered by WalkIn · 24/7 Interactive 3D Pre-Viewing',
-      pickTitle: 'Choose Your Floor & Apartment in 3D',
-      pickSub: 'Three simple steps: pick a floor on the 3D building, inspect the real 1:1 floor structure, and tour the furnished apartment in 3D.',
+      pickTitle: 'Find an apartment and tour it in 3D',
+      pickSub: 'Search in plain words, or walk straight into a sample apartment.',
       s1: 'Building & Floor', s2: '3D Apartment Tour', s3: 'Fit & Visit',
       v3D: 'Interactive 3D Model', vPlan: 'Site Masterplan', vDusk: 'Dusk Render',
       stHist: 'HaHistadrut St.', stKook: 'HaRav Kook St.', stAnd: 'Andrews St.',
@@ -1467,7 +1467,7 @@
       goFit: 'Continue to Fit & Visit →',
       show2D: 'Original 2D Plan', blueprintFloor: '2D Plan on Floor',
       backApt: '← Back to 3D Tour',
-      ftKicker: 'Step 3 of 3 · Quick Check', ftTitle: 'Quick Fit & Visit Booking',
+      ftKicker: 'Step 2 of 2 · Quick Check', ftTitle: 'Quick Fit & Visit Booking',
       q1: '1. Available Equity', q2: '2. Buying Timeline', q3: '3. Preferred Visit Format',
       tm1: '0–3 Months', tm2: '3–6 Months', tm3: 'Exploring',
       trPhys: 'Sales Gallery · Thu 17:00', trVid: 'Zoom Tour · Fri 10:30',
@@ -1530,10 +1530,10 @@
       lgShowroomBtn: 'Sales Showroom Mode (Skip Form)',
       lgEyebrow: 'N HAHISTADRUT · 3 BUILDINGS · 182 RESIDENCES',
       lgTitle: 'Enter Your Details to Start',
-      lgNextSentence: 'Right after submitting, you will step straight into an interactive 1:1 3D tour of the buildings, floors, and furnished apartments — with AI search and instant visit booking.',
+      lgNextSentence: 'After you submit, you will reach the project page. From there you can take a 3D tour of an apartment and book a visit.',
       lgNameLbl: 'Full Name',
       lgPhoneLbl: 'Mobile Phone Number',
-      lgSubmitBtn: 'Continue to 3D Apartment Tour →',
+      lgSubmitBtn: 'Continue to the Project →',
       lgFoot: 'Powered by WalkIn · Saved instantly to bmby CRM with zero lead loss',
       namePh: 'e.g. Daniel Cohen', phonePh: '052-481-9204',
       editLeadBtn: '← First Screen Form',
@@ -3212,7 +3212,7 @@
 
     $('pickSecTitle').textContent = t.pickTitle;
     $('pickSecSub').textContent = t.pickSub;
-    $('sLbl1').textContent = t.s1; $('sLbl2').textContent = t.s2; $('sLbl3').textContent = t.s3;
+    $('sLbl2').textContent = t.s2; $('sLbl3').textContent = t.s3;
     $('btnEditLead').textContent = t.editLeadBtn;
     $('qContactLbl').textContent = t.qContactLbl;
     $('fitNameInp').placeholder = t.namePh;
@@ -3251,7 +3251,7 @@
       resBox.classList.remove('show');
       resBox.innerHTML = '';
     }
-    $('stepBtn1').classList.toggle('active', S.stage === 'towers' || S.stage === 'slice');
+    
     $('stepBtn2').classList.toggle('active', S.stage === 'apt');
     $('stepBtn3').classList.toggle('active', S.stage === 'fit');
 
@@ -3333,7 +3333,7 @@
 
     // Pane 2
     const a = S.apt, pr = calcPrice(a, S.floor);
-    $('btnBackSlice').textContent = t.backSlice(S.floor);
+    
     $('apKicker').textContent = `${t.bldWord} ${BLD[a.b].n} · ${t.floorWord} ${S.floor} · ${trDir(a.dir)}`;
     $('apTitle').innerHTML = `<bdi>${trKind(a.kind)}</bdi> · <bdi>${t.typeWord} ${a.t}</bdi>`;
     $('apSub').textContent = t.apSub;
@@ -3420,7 +3420,7 @@
   $('btnNav3D').onclick  = launchFull3D;
   $('btnToggleFS').onclick = () => setFullscreen(!S.fullscreen);
 
-  $('stepBtn1').onclick = () => setStage('towers');
+  
   $('stepBtn2').onclick = () => setStage('apt');
   $('stepBtn3').onclick = () => setStage('fit');
 
@@ -3523,7 +3523,7 @@
     if (apt) enterApartment3D(apt, it.dataset.est === '1');
   };
 
-  $('btnBackSlice').onclick = () => setStage('slice');
+  
   $('btnGoFit').onclick = () => setStage('fit');
   $('btnBackApt').onclick = () => setStage('apt');
 
@@ -3653,7 +3653,7 @@
 
   buildTowersWorld();
   syncRendererSize();
-  setStage('towers');
+  setStage('apt');
   if (urlParams.get('ai')) {
     const q = urlParams.get('ai') === '1' ? '5 rooms high floor sea' : urlParams.get('ai');
     $('aiSearchInput').value = S.lang === 'en' ? '5 rooms · high floor · sea view' : '5 חדרים קומה גבוהה לים';
