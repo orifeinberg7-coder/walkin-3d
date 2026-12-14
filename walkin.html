@@ -952,7 +952,7 @@
     </div>
   </div>
 
-  <div class="lg-foot" id="lgFoot">מופעל על ידי WalkIn · הפרטים נשמרים מיידית ב-bmby CRM ופותחים גישה מלאה לסיור</div>
+  <div class="lg-foot" id="lgFoot">הדגמה בלבד · הפרטים שלכם לא נשלחים ולא נשמרים</div>
 </section>
 
 <div class="floor-tip" id="floorTip"></div>
@@ -1233,7 +1233,7 @@
 <!-- Tucked Developer / bmby CRM Drawer -->
 <div class="dev-drawer" id="devDrawer">
   <div class="dev-head">
-    <span id="devTitle">תצוגת יזם · סנכרון חי ל-bmby CRM</span>
+    <span id="devTitle">תצוגת יזם · הדגמה עם נתוני דוגמה</span>
     <button id="btnCloseDev" aria-label="Close">✕</button>
   </div>
   <div class="dev-body">
@@ -1256,7 +1256,7 @@
     </div>
 
     <div class="dev-pipe">
-      <h5 id="devPipeTitle">תעדוף תור לידים ב-bmby (דוגמה):</h5>
+      <h5 id="devPipeTitle">תעדוף תור לידים ב-CRM (דוגמה):</h5>
       <div class="pipe-item"><span id="devPipeCur"></span><strong id="devPipeScore">92</strong></div>
       <div class="pipe-item"><span style="color:var(--muted);" id="devPipe2">🟡 מיכל לוי (4 חד׳ · 3–6 חודשים)</span><strong>64</strong></div>
       <div class="pipe-item"><span style="color:var(--muted);" id="devPipe3">⚪ רון אברהם (רק מתרשם · הון נמוך)</span><strong>31</strong></div>
@@ -1397,7 +1397,7 @@
         ['חדר מולטימדיה וגיימינג', 'מרחב פנאי לנוער ולמשפחה']
       ],
       footNote: 'מופעל על ידי WalkIn 3D · ההדמיות, המחירים ודגמי התלת־ממד נועדו להמחשה בלבד.',
-      devTitle: 'WalkIn → bmby / Cloud CRM · סנכרון חי',
+      devTitle: 'תצוגת יזם · הדגמה עם נתוני דוגמה',
       dUnit: 'דירה שנבחרה', dPrice: 'טווח מחיר', dEq: 'הון עצמי (אופציונלי)', dTour: 'פגישה',
       prioHot: 'ליד חם · לחזור ראשון', prioWarm: 'ליד פושר · לטיפוח', prioLow: 'בשלב בדיקה מוקדם',
       pipeTitle: 'כל 300 הלידים נשמרים — מדורגים לפי כוונה ב־3D:',
@@ -1430,7 +1430,7 @@
       lgNameLbl: 'שם מלא',
       lgPhoneLbl: 'מספר טלפון נייד',
       lgSubmitBtn: 'המשך לעמוד הפרויקט ←',
-      lgFoot: 'מופעל על ידי WalkIn · הפרטים נשמרים מיידית ב-bmby CRM ופותחים גישה מלאה לסיור',
+      lgFoot: 'הדגמה בלבד · הפרטים שלכם לא נשלחים ולא נשמרים',
       namePh: 'למשל: דניאל כהן', phonePh: '052-481-9204',
       editLeadBtn: '← מסך טופס ראשון',
       qContactLbl: '4. שם וטלפון לשליחת תוכנית הדירה בוואטסאפ:'
@@ -1501,7 +1501,7 @@
         ['Media & Gaming Room', 'Dedicated lounge for teens & families']
       ],
       footNote: 'Powered by WalkIn 3D · Renders, illustrative prices, and 3D models are for demonstration purposes.',
-      devTitle: 'WalkIn → bmby / Cloud CRM · Live Sync',
+      devTitle: 'Developer view · demo with example data',
       dUnit: 'Selected Unit', dPrice: 'Price Shown', dEq: 'Equity (Optional)', dTour: 'Booked Visit',
       prioHot: 'Hot Lead · Call First', prioWarm: 'Warm Lead · Nurture', prioLow: 'Early Browsing',
       pipeTitle: 'All 300 Leads Kept — Ranked by 3D Intent:',
@@ -1534,7 +1534,7 @@
       lgNameLbl: 'Full Name',
       lgPhoneLbl: 'Mobile Phone Number',
       lgSubmitBtn: 'Continue to the Project →',
-      lgFoot: 'Powered by WalkIn · Saved instantly to bmby CRM with zero lead loss',
+      lgFoot: 'Demo only · your details are not sent or saved',
       namePh: 'e.g. Daniel Cohen', phonePh: '052-481-9204',
       editLeadBtn: '← First Screen Form',
       qContactLbl: '4. Name & Mobile for WhatsApp Floorplan:'
@@ -3221,7 +3221,7 @@
     const curName = S.leadName || (S.lang === 'he' ? 'דניאל כהן' : 'Daniel Cohen');
     const curPhone = S.leadPhone || '052-481-9204';
     $('pfLeadStatus').textContent = S.flowMode === 'post'
-      ? (S.lang === 'he' ? `✓ נשמר ב-bmby (${curName} · ${curPhone})` : `✓ Saved to bmby (${curName} · ${curPhone})`)
+      ? (S.lang === 'he' ? `✓ הדגמה (${curName} · ${curPhone})` : `✓ Demo (${curName} · ${curPhone})`)
       : t.pfShowStatus;
     $('pfLeadHint').textContent = S.flowMode === 'post' ? t.pfPostHint : t.pfShowHint;
     $('btnModePostForm').textContent = t.modePostBtn;

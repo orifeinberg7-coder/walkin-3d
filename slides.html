@@ -239,6 +239,9 @@ table.q{width:100%;border-collapse:collapse;font-size:31px}table.q th{text-align
 .fl2{font-size:30px;font-weight:700;margin:14px 0 18px}.bar{display:flex;gap:24px;margin-bottom:auto}.bar>div{flex:1;background:#fff;border:1px solid rgba(0,0,0,.08);border-top:8px solid var(--terra);border-radius:18px;padding:30px 32px 40px}.bar h4{font-size:36px;line-height:1.2;margin-bottom:16px}.bar p{font-size:31px;line-height:1.4;color:var(--soft)}.bar b{color:var(--terra)}
 .learn{display:flex;gap:24px}.learn>div{flex:1;border-radius:20px;padding:32px 34px 38px}.learn .yes{background:var(--tint)}.learn .nope{background:var(--teal);color:#fff}.learn i{display:flex;width:62px;height:62px;border-radius:50%;align-items:center;justify-content:center;font-style:normal;font-size:32px;font-weight:700;background:var(--teal);color:#fff;margin-bottom:22px}.learn .nope i{background:var(--terra)}.learn h4{font-size:40px;line-height:1.15;margin-bottom:12px}.learn p{font-size:30px;line-height:1.4}
 .turn{font-size:44px;font-weight:700;text-align:center;margin:44px 0 auto}.turn b{color:var(--terra)}.score{display:flex;gap:18px;align-items:center;justify-content:center;margin-bottom:28px}.score .pill{font-size:19px;padding:9px 22px;white-space:nowrap}
+.one{font-size:46px;font-weight:600;line-height:1.3;max-width:760px;margin:34px 0 44px}
+.ask .step{font-size:50px;padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid rgba(255,255,255,.25);font-weight:700;margin-top:22px}.ask .how2{font-size:36px;color:#C9DEDD;margin-top:10px;padding-bottom:56px;margin-bottom:56px;border-bottom:1px solid rgba(255,255,255,.25)}.ask h2{color:#F3B592;font-size:120px}
+.verd{font-size:23px;color:var(--soft);text-align:center;margin-bottom:22px}.chain small{display:block;font-size:24px;font-weight:400;line-height:1.3;margin-top:10px;color:#C9DEDD}.ba .tag{line-height:1.3}
 @media screen{
   body.deck-view{margin:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#222}
   body.deck-view .slide{display:none;flex-shrink:0;transform-origin:center center}
@@ -254,11 +257,7 @@ table.q{width:100%;border-collapse:collapse;font-size:31px}table.q th{text-align
     <div class="cover-text">
       <p class="label">Group 3 · Real Estate Entrepreneurship</p>
       <h1>WalkIn</h1>
-      <dl class="ov">
-        <dt>Problem</dt><dd>Developers pay for leads and learn little about them.</dd>
-        <dt>Idea</dt><dd>After leaving a number, the buyer tours the home in 3D.</dd>
-        <dt>Learned</dt><dd>Our interview moved the tour to after the form.</dd>
-      </dl>
+      <p class="one">A 3D tour of a new home, for every lead a developer gets.</p>
       <p class="names">Ori Feinberg · Roey Bosmi · Avraham Sassi</p>
     </div>
     <div class="cover-img"><img src="slides-assets/cover.jpg" alt="The three buildings of the project at dusk"><span class="credit">Project render: Azorim, ZTLV</span></div></main>
@@ -275,7 +274,7 @@ table.q{width:100%;border-collapse:collapse;font-size:31px}table.q th{text-align
   <footer><span>Ideas from our Assignment 2</span><span>2 / 10</span></footer>
 </section>
 <section class="slide problem" data-slide="3">
-  <header><p class="label">The problem</p><h2>More ads do not mean more sales.</h2></header>
+  <header><p class="label">The problem</p><h2>More ads do not guarantee more sales.</h2></header>
   <main>
     <div class="pb">
       <div><h4>More marketing, fewer sales</h4><p><b>99 → 59</b> homes sold in one project, while the developer's marketing rose <strong>₪39M → ₪70M</strong></p></div>
@@ -311,10 +310,10 @@ table.q{width:100%;border-collapse:collapse;font-size:31px}table.q th{text-align
   <main>
     <table class="vs">
       <thead><tr><th></th><th>3D walk-through</th><th>Every lead goes to sales</th><th>Ranks each lead's quality</th><th>Works with your CRM</th></tr></thead>
-      <tbody><tr><td><strong>Excel and phone</strong></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td></tr><tr><td><strong>Netcall, CallBot</strong></td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td></tr><tr><td><strong>Your Next Home</strong></td><td>Extra</td><td><span class="y">✓</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr><tr><td><strong>Spartans (VR)</strong></td><td><span class="y">✓</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td></tr><tr><td><strong>Elevate</strong></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td></tr><tr><td><strong>Real Forest</strong></td><td><span class="y">✓</span></td><td>Only “when ready”</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr><tr class='us'><td><strong>WalkIn</strong></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr></tbody>
+      <tbody><tr><td><strong>Doing nothing: Excel, phone</strong></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td></tr><tr><td><strong>Netcall, CallBot</strong></td><td><span class="n">–</span></td><td><span class="y">✓</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td></tr><tr><td><strong>Your Next Home</strong></td><td>Extra</td><td><span class="y">✓</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr><tr><td><strong>Spartans (VR)</strong></td><td><span class="y">✓</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr><tr><td><strong>Elevate</strong></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="n">–</span></td><td><span class="n">–</span></td></tr><tr><td><strong>Real Forest</strong></td><td><span class="y">✓</span></td><td>Only “when ready”</td><td><span class="n">–</span></td><td><span class="y">✓</span></td></tr><tr class='us'><td><strong>WalkIn</strong></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td><td><span class="y">✓</span></td></tr></tbody>
     </table>
-    <div class="edge">WalkIn: every lead kept, and ranked by what they looked at.</div></main>
-  <footer><span>– not stated on their site, 14 Dec 2026. WalkIn: our plan. Per month: calls ₪249–5,990, Your Next Home ≈₪1,330, WalkIn ₪3,000; others by quote.</span><span>5 / 10</span></footer>
+    <div class="edge">They beat us: live today, some cheaper. We win: leads ranked by what they viewed.</div></main>
+  <footer><span>– not stated on their site, 14 Dec 2026. WalkIn: our plan. Monthly: Excel ₪0 extra, calls ₪249–5,990, Your Next Home ≈₪1,330, WalkIn ₪3,000. Spartans from ₪50,000. Others by quote.</span><span>5 / 10</span></footer>
 </section>
 <section class="slide " data-slide="6">
   <header><p class="label">What we tested</p><h2>We set the bar before we asked.</h2></header>
@@ -339,20 +338,21 @@ table.q{width:100%;border-collapse:collapse;font-size:31px}table.q th{text-align
       <div class="yes"><i>✓</i><h4>3D is welcome</h4><p>He liked it once the lead is already with sales.</p></div>
       <div class="nope"><i>✕</i><h4>Filtering first is not</h4><p>“I want to touch everything that breathes.”</p></div>
     </div>
-    <p class="turn">So we moved the 3D tour to <b>after</b> the phone number.</p></main>
+    <p class="turn">So we moved the 3D tour to <b>after</b> the phone number.</p>
+    <p class="verd">Problem: unclear (faster replies not proven) · Payer: unclear (price not tested) · Switch: refuted (no filter before sales)</p></main>
   <footer><span>Alon, translated. He leases offices. No commitment yet. Idea B did not come up.</span><span>7 / 10</span></footer>
 </section>
 <section class="slide " data-slide="8">
-  <header><p class="label">What we changed</p><h2>Now the number comes first.</h2></header>
+  <header><p class="label">What we changed</p><h2>3D tour, number first.</h2></header>
   <main>
     <div class="ba"><span class="tag">Before</span><p class="old">Tour first, then the phone number</p></div>
-    <div class="ba now"><span class="tag">Now</span>
-      <div class="chain"><div><em>1</em>Buyer leaves a number</div><i>→</i><div><em>2</em>Walks through the home in 3D</div><i>→</i><div><em>3</em>Rep sees what they liked</div></div>
+    <div class="ba now"><span class="tag">First version</span>
+      <div class="chain"><div><em>1</em>Number first<small>He wants every lead</small></div><i>→</i><div><em>2</em>3D tour<small>He liked it after the lead</small></div><i>→</i><div><em>3</em>Rep sees what they liked<small>Only 60 of 300 leads are good</small></div></div>
     </div>
     <div class="four">
-      <div><h5>Price</h5><p><strong>₪3,000</strong> a month per project, ₪0 to start.</p></div>
-      <div><h5>How we test it</h5><p>A free video tour to half the buyers for 14 days. Compare meetings.</p></div>
-      <div><h5>What we dropped</h5><p>The buyer quiz and contracts.</p></div>
+      <div><h5>Direction</h5><p>A, the 3D tour. The fast call (B) never came up, so it is untested.</p></div>
+      <div><h5>Price</h5><p>The developer pays <strong>₪3,000</strong> a month per project for the tour and lead data, ₪0 to start.</p></div>
+      <div><h5>Left out, and its no-code test</h5><p>Buyer quiz: a rep asks the same questions on WhatsApp.</p></div>
       <div><h5>What AI alone cannot copy</h5><p>3D from real floor plans, and buyer viewing data.</p></div>
     </div></main>
   <footer><span>Homes only: Alon said it “suits a private home customer more”.</span><span>8 / 10</span></footer>
@@ -371,9 +371,9 @@ table.q{width:100%;border-collapse:collapse;font-size:31px}table.q th{text-align
 <section class="slide ask" data-slide="10">
   
   <main>
-    <p class="label">Question for you</p>
-    <h2>Know a developer's<br>sales manager?</h2>
-    <p class="next">Next test: do tours book more meetings?</p></main>
+    <p class="label">Our next step</p>
+    <p class="step">A 14-day test: do buyers who see the home book more meetings?</p>
+    <h2>Which developer would<br>try it with us?</h2></main>
   <footer><span>Group 3</span><span>10 / 10</span></footer>
 </section><div class="deck-hud"><button onclick="_deckPrev()">‹</button><span id="hudCount">1 / 10</span><button onclick="_deckNext()">›</button></div>
 <script>
