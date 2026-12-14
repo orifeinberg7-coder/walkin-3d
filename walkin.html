@@ -198,6 +198,80 @@
     padding: 5px; border-radius: 999px;
     box-shadow: var(--shadow-md);
   }
+
+  /* Post-Interview Upgrade: Zero-Friction Mode Banner + AI Natural-Language Apartment Search */
+  .post-form-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    background: #ffffff; border: 1.5px solid rgba(23, 118, 124, 0.22);
+    border-radius: 16px; padding: 10px 15px; margin-bottom: 12px;
+    box-shadow: 0 6px 20px rgba(12, 42, 46, 0.06);
+  }
+  .pf-status { display: flex; align-items: center; gap: 10px; font-size: 13px; }
+  .pf-dot {
+    width: 10px; height: 10px; border-radius: 50%; background: var(--ok);
+    box-shadow: 0 0 0 4px rgba(21, 115, 71, 0.16); flex-shrink: 0;
+  }
+  .pf-modes {
+    display: inline-flex; gap: 4px; background: var(--surface-soft);
+    padding: 3px; border-radius: 999px;
+  }
+  .pf-mode-btn {
+    border: 0; background: transparent; color: var(--muted);
+    font-size: 12px; font-weight: 800; padding: 5px 12px; border-radius: 999px;
+  }
+  .pf-mode-btn.active { background: var(--teal-deep); color: #fff; }
+
+  .ai-search-box {
+    background: linear-gradient(135deg, #0c3f44 0%, #145960 100%);
+    color: #fff; border-radius: 18px; padding: 13px 16px; margin-bottom: 18px;
+    box-shadow: var(--shadow-md);
+  }
+  .ai-search-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .ai-badge {
+    background: rgba(243, 196, 126, 0.2); color: var(--glow);
+    border: 1px solid rgba(243, 196, 126, 0.45);
+    padding: 5px 11px; border-radius: 999px; font-size: 12px; font-weight: 800; white-space: nowrap;
+  }
+  .ai-input {
+    flex: 1; min-width: 210px; border: 1px solid rgba(255,255,255,0.24);
+    background: rgba(255,255,255,0.12); color: #fff; font: inherit; font-size: 13.5px;
+    padding: 8px 14px; border-radius: 999px; outline: none;
+  }
+  .ai-input::placeholder { color: rgba(255,255,255,0.68); }
+  .ai-input:focus { background: rgba(255,255,255,0.18); border-color: var(--glow); }
+  .ai-go-btn {
+    border: 0; background: var(--glow); color: #2b1d04;
+    font-weight: 800; font-size: 12.5px; padding: 8px 16px; border-radius: 999px;
+  }
+  .ai-chips { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 9px; }
+  .ai-chip {
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.09);
+    color: #eaf4f4; font-size: 11.5px; font-weight: 700; padding: 4px 11px; border-radius: 999px;
+  }
+  .ai-chip:hover { background: rgba(255,255,255,0.2); border-color: var(--glow); }
+  .ai-results {
+    display: none; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 8px; margin-top: 11px; padding-top: 10px; border-top: 1px solid rgba(255,255,255,0.14);
+  }
+  .ai-results.show { display: grid; }
+  .ai-res-card {
+    border: 1px solid rgba(255,255,255,0.22); background: rgba(255,255,255,0.95);
+    color: var(--ink); border-radius: 12px; padding: 9px 12px; text-align: start;
+    display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  }
+  .ai-res-card:hover { border-color: var(--glow); transform: translateY(-1px); }
+  .ai-res-card strong { display: block; font-size: 13px; color: var(--teal-deep); }
+  .ai-res-card small { display: block; font-size: 11.5px; color: var(--muted); }
+  .ai-res-jump {
+    background: var(--teal-deep); color: #fff; font-size: 11px; font-weight: 800;
+    padding: 5px 9px; border-radius: 8px; white-space: nowrap;
+  }
+  .beh-box {
+    margin-top: 8px; background: #eef7f6; border: 1px solid rgba(23,118,124,0.2);
+    border-radius: 10px; padding: 8px 10px; font-size: 11.5px;
+  }
+  .beh-box strong { display: block; color: var(--teal-deep); margin-bottom: 3px; font-size: 11.5px; }
+  .beh-trail { color: var(--muted); line-height: 1.35; }
   .istep {
     border: 0; background: transparent; color: var(--muted);
     padding: 7px 14px; border-radius: 999px;
@@ -798,6 +872,32 @@
       </div>
     </div>
 
+    <!-- Post-Interview Flow Strip: Zero-Friction Post-Form Capture OR Sales Office Showroom Mode -->
+    <div class="post-form-bar">
+      <div class="pf-status">
+        <span class="pf-dot"></span>
+        <div>
+          <strong id="pfLeadStatus">✓ ליד נקלט ב־0 חיכוך (דניאל כהן · 052-XXX-XXXX)</strong>
+          <span style="color:var(--muted);margin-inline-start:6px;" id="pfLeadHint">כל צפייה בקומה ובדירה מתועדת אוטומטית ב-CRM בלי לחסום את הליד</span>
+        </div>
+      </div>
+      <div class="pf-modes" role="group">
+        <button class="pf-mode-btn active" id="btnModePostForm">מסע לקוח אחרי השארת פרטים</button>
+        <button class="pf-mode-btn" id="btnModeShowroom">מסך הצגה במשרד המכירות</button>
+      </div>
+    </div>
+
+    <!-- AI Natural-Language Apartment Finder -->
+    <div class="ai-search-box">
+      <div class="ai-search-row">
+        <span class="ai-badge" id="aiBadgeLbl">✦ חיפוש דירה ב-AI</span>
+        <input type="text" class="ai-input" id="aiSearchInput" placeholder="חפשו בשפה חופשית: למשל ״5 חדרים קומה גבוהה עם נוף לים עד 3.3 מיליון״...">
+        <button class="ai-go-btn" id="btnAiSearch">מצא ב־3D</button>
+      </div>
+      <div class="ai-chips" id="aiChipsRow"></div>
+      <div class="ai-results" id="aiResultsBox"></div>
+    </div>
+
     <div class="explorer-shell" id="explorerShell">
       <!-- 3D WebGL Stage (also expandable to full-screen 3D!) -->
       <div class="stage-box" id="stageBox">
@@ -1001,6 +1101,11 @@
     <div class="dev-row"><span id="dLblEq">הון עצמי</span><span id="devEq"></span></div>
     <div class="dev-row"><span id="dLblTour">פגישה</span><span id="devTour"></span></div>
 
+    <div class="beh-box">
+      <strong id="behTitle">מעקב התנהגות פסיבי ב־3D (אפס חיכוך בטופס):</strong>
+      <div class="beh-trail" id="behTrail"></div>
+    </div>
+
     <div class="dev-pipe">
       <h5 id="devPipeTitle">תעדוף תור לידים ב-bmby (דוגמה):</h5>
       <div class="pipe-item"><span id="devPipeCur"></span><strong id="devPipeScore">92</strong></div>
@@ -1143,14 +1248,30 @@
         ['חדר מולטימדיה וגיימינג', 'מרחב פנאי לנוער ולמשפחה']
       ],
       footNote: 'מופעל על ידי WalkIn 3D · ההדמיות, המחירים ודגמי התלת־ממד נועדו להמחשה בלבד.',
-      devTitle: 'WalkIn → bmby CRM · סנכרון ליד חי',
-      dUnit: 'דירה שנבחרה', dPrice: 'טווח מחיר', dEq: 'הון עצמי', dTour: 'פגישה',
+      devTitle: 'WalkIn → bmby / Cloud CRM · סנכרון חי',
+      dUnit: 'דירה שנבחרה', dPrice: 'טווח מחיר', dEq: 'הון עצמי (אופציונלי)', dTour: 'פגישה',
       prioHot: 'ליד חם · לחזור ראשון', prioWarm: 'ליד פושר · לטיפוח', prioLow: 'בשלב בדיקה מוקדם',
-      pipeTitle: 'תעדוף תור לידים ב-WalkIn (דוגמה):',
-      pipe2: '🟡 מיכל לוי (4 חד׳ · 3–6 חודשים)',
-      pipe3: '⚪ רון אברהם (רק מתרשם · הון נמוך)',
-      waBtn: 'צפייה ב-WalkIn WhatsApp: מענה תוך 5 דק׳',
-      planTitle: 'WalkIn · תוכנית אדריכלית דו־ממדית', waTitle: 'WalkIn — מענה וואטסאפ מנוהל תוך 5 דק׳'
+      pipeTitle: 'כל 300 הלידים נשמרים — מדורגים לפי כוונה ב־3D:',
+      pipe2: '🟡 מיכל לוי (סיירה ב־2 קומות · 4 חד׳)',
+      pipe3: '⚪ רון אברהם (השאיר טלפון בלבד · טרם סייר)',
+      waBtn: 'צפייה ב-WalkIn WhatsApp: קישור 3D אוטומטי לליד',
+      planTitle: 'WalkIn · תוכנית אדריכלית דו־ממדית', waTitle: 'WalkIn — הודעת וואטסאפ אוטומטית אחרי השארת פרטים',
+      pfPostStatus: '✓ ליד כבר נקלט ב־0 חיכוך (דניאל כהן · 052-XXX-XXXX)',
+      pfPostHint: 'אפס אובדן לידים: הפרטים כבר ב-CRM, והסיור ב־3D מדרג רצינות אוטומטית',
+      pfShowStatus: '🏢 מצב חדר מכירות פעיל · תצוגת נציג מול רוכש',
+      pfShowHint: 'מעבר מיידי בין בניינים, קומות ודירות 1:1 בפגישה במשרד או בזום',
+      modePostBtn: 'אחרי טופס (Post-Lead)', modeShowBtn: 'במשרד המכירות (Showroom)',
+      aiBadge: '✦ חיפוש דירה ב-AI',
+      aiPlaceholder: 'כתבו חופשי: למשל ״5 חדרים קומה גבוהה לכיוון הים״ או ״4 חדרים עד 2.9M״...',
+      aiGo: 'מצא ב־3D',
+      aiChips: [
+        ['5 חד׳ קומה גבוהה לים', '5 rooms high floor sea'],
+        ['4 חד׳ עד ₪2.95M', '4 rooms under 2.95'],
+        ['פנטהאוז עם מרפסת ענקית', 'penthouse terrace'],
+        ['בניין 3 בוטיק (9 קומות)', 'building 3 boutique']
+      ],
+      aiJump: 'לסיור 3D ←',
+      behTitle: 'טלמטריית 3D פסיבית (ללא שאלון חוסם):'
     },
     en: {
       docTitle: 'WalkIn | Interactive 3D Home Explorer',
@@ -1218,20 +1339,38 @@
         ['Media & Gaming Room', 'Dedicated lounge for teens & families']
       ],
       footNote: 'Powered by WalkIn 3D · Renders, illustrative prices, and 3D models are for demonstration purposes.',
-      devTitle: 'WalkIn → bmby CRM · Live Lead Sync',
-      dUnit: 'Selected Unit', dPrice: 'Price Shown', dEq: 'Equity', dTour: 'Booked Visit',
+      devTitle: 'WalkIn → bmby / Cloud CRM · Live Sync',
+      dUnit: 'Selected Unit', dPrice: 'Price Shown', dEq: 'Equity (Optional)', dTour: 'Booked Visit',
       prioHot: 'Hot Lead · Call First', prioWarm: 'Warm Lead · Nurture', prioLow: 'Early Browsing',
-      pipeTitle: 'WalkIn Morning Lead Queue (Sample):',
-      pipe2: '🟡 Michal Levi (4 Rooms · 3–6 Months)',
-      pipe3: '⚪ Ron Avraham (Exploring · Low Equity)',
-      waBtn: 'Preview WalkIn WhatsApp: 5-Min Response',
-      planTitle: 'WalkIn · 2D Architectural Floorplan', waTitle: 'WalkIn — Managed 5-Min WhatsApp Desk'
+      pipeTitle: 'All 300 Leads Kept — Ranked by 3D Intent:',
+      pipe2: '🟡 Michal Levi (Toured 2 floors · 4 Rooms)',
+      pipe3: '⚪ Ron Avraham (Left phone only · 0s in 3D)',
+      waBtn: 'Preview Post-Form WhatsApp 3D Link',
+      planTitle: 'WalkIn · 2D Architectural Floorplan', waTitle: 'WalkIn — Instant Post-Form WhatsApp + 3D Link',
+      pfPostStatus: '✓ Lead Captured First with Zero Friction (Daniel Cohen · 052-XXX-XXXX)',
+      pfPostHint: 'Zero lost leads: contact is already in CRM while 3D clicks passively score intent',
+      pfShowStatus: '🏢 Sales Showroom Mode · Live Rep Presentation',
+      pfShowHint: 'Jump across all 3 buildings, floors & 1:1 apartments live in the sales office',
+      modePostBtn: 'Post-Form Buyer Flow', modeShowBtn: 'Sales Showroom Mode',
+      aiBadge: '✦ AI Apartment Search',
+      aiPlaceholder: 'Ask naturally: e.g. "5 rooms high floor sea view" or "4 rooms under 2.95M"...',
+      aiGo: 'Find in 3D',
+      aiChips: [
+        ['5 rooms · high floor · sea view', '5 rooms high floor sea'],
+        ['4 rooms under ₪2.95M', '4 rooms under 2.95'],
+        ['Penthouse + huge terrace', 'penthouse terrace'],
+        ['Boutique Building 3 (9F)', 'building 3 boutique']
+      ],
+      aiJump: 'Tour in 3D →',
+      behTitle: 'Passive 3D Behavioral Telemetry (No Gate):'
     }
   };
 
   /* ===================== STATE ===================== */
+  const urlParams = new URLSearchParams(window.location.search);
   const S = {
-    lang: 'he',
+    lang: urlParams.get('lang') === 'en' ? 'en' : 'he',
+    flowMode: 'post', // 'post' (post-form zero friction) | 'showroom' (in-office rep display)
     stage: 'towers', // 'towers' | 'slice' | 'apt' | 'fit'
     towerVisualMode: '3d', // '3d' | 'dusk'
     fullscreen: false,
@@ -1243,7 +1382,10 @@
     blueprintOnFloor: false,
     curRoomIdx: null,
     guiding: false,
-    eq: 'e3', tm: 't1', tr: 'phys'
+    eq: 'e3', tm: 't1', tr: 'phys',
+    aiQuery: '',
+    aiMatches: [],
+    beh: { floorsViewed: 1, unitsToured: 1, roomsClicked: 0, aiSearches: 0 }
   };
 
   const $ = id => document.getElementById(id);
@@ -2572,6 +2714,7 @@
   function openFloorSlice(bKey, fNum) {
     S.bld = bKey;
     S.floor = fNum;
+    S.beh.floorsViewed++;
     const lay = FLOOR_LAYOUTS[bKey][String(fNum)];
     if (lay && lay.items.length) {
       S.apt = BY_ID[lay.items[0].id];
@@ -2584,8 +2727,65 @@
     S.apt = aptObj;
     S.est = isEst;
     S.curRoomIdx = null;
+    S.beh.unitsToured++;
     $('bookSuccess').style.display = 'none';
     setStage('apt');
+  }
+
+  function runAiApartmentSearch(rawQ) {
+    const q = (rawQ || '').trim();
+    S.aiQuery = q;
+    if (!q) { S.aiMatches = []; renderUI(); return; }
+    S.beh.aiSearches++;
+    const ql = q.toLowerCase();
+    const wantPH = /פנטהאוז|מיני|penthouse|ph|roof|גג|מרפסת ענק/.test(ql);
+    const want4 = /4\s*חד|ארבעה|4\s*room|four/.test(ql);
+    const want5 = /5\s*חד|חמישה|5\s*room|five/.test(ql);
+    const wantSea = /ים|מערב|sea|west|view|נוף/.test(ql);
+    const wantHigh = /גבוה|high|top|עליונ/.test(ql);
+    const wantB3 = /בניין\s*3|בוטיק|building\s*3|boutique/.test(ql);
+    const wantB2 = /בניין\s*2|building\s*2/.test(ql);
+    const wantB1 = /בניין\s*1|building\s*1/.test(ql);
+    const numMatch = ql.match(/(\d\.\d+)\s*m?|עד\s*(\d\.\d+)/);
+    const maxM = numMatch ? parseFloat(numMatch[1] || numMatch[2]) : null;
+
+    const cands = [];
+    for (const bKey of ['A', 'B', 'C']) {
+      const topF = BLD[bKey].top;
+      for (const f of [2, 6, 8, 9, 12, 15, 16, 17, 18].filter(x => x <= topF)) {
+        const lay = FLOOR_LAYOUTS[bKey][String(f)];
+        if (!lay) continue;
+        lay.items.forEach(it => {
+          const a = BY_ID[it.id];
+          const pr = calcPrice(a, f);
+          let sc = 10;
+          const isPH = a.kind.includes('פנטהאוז');
+          if (wantPH && isPH) sc += 45;
+          if (!wantPH && isPH) sc -= 8;
+          if (want4 && a.rooms === 4 && !isPH) sc += 38;
+          if (want5 && a.rooms === 5 && !isPH) sc += 38;
+          if (wantSea && a.dir.includes('מערב')) sc += 24;
+          if (wantHigh && f >= Math.max(7, topF - 4)) sc += 22;
+          if (wantB3 && bKey === 'C') sc += 42;
+          if (wantB2 && bKey === 'B') sc += 35;
+          if (wantB1 && bKey === 'A') sc += 35;
+          if (maxM && (pr.lo / 1e6) <= maxM + 0.05) sc += 30;
+          if (maxM && (pr.lo / 1e6) > maxM + 0.05) sc -= 25;
+          cands.push({ b: bKey, f, a, pr, est: it.est, sc: sc + (a.bal * 0.08) + (f * 0.25) });
+        });
+      }
+    }
+    cands.sort((x, y) => y.sc - x.sc);
+    const picked = [], seen = new Set();
+    for (const c of cands) {
+      const k = `${c.b}-${c.a.t}`;
+      if (seen.has(k)) continue;
+      seen.add(k);
+      picked.push(c);
+      if (picked.length >= 3) break;
+    }
+    S.aiMatches = picked;
+    renderUI();
   }
 
   /* ===================== 3D ROOM GUIDE ===================== */
@@ -2611,6 +2811,8 @@
     if (!activeAptRooms.length) return;
     const cleanIdx = ((idx % activeAptRooms.length) + activeAptRooms.length) % activeAptRooms.length;
     S.curRoomIdx = cleanIdx;
+    S.beh.roomsClicked++;
+    updateCRMAndFit();
     const rm = activeAptRooms[cleanIdx];
 
     document.querySelectorAll('.room-pill').forEach((el, k) => el.classList.toggle('active', k === cleanIdx));
@@ -2770,7 +2972,8 @@
     noteEl.className = 'fit-note' + (eqFits ? '' : ' warn');
     noteEl.textContent = eqFits ? T().eqOk : T().eqWarn(pr.reqK);
 
-    const score = Math.min(99, (eqFits ? 35 : (eqK >= pr.reqK * 0.72 ? 18 : 6)) + (S.tm === 't1' ? 25 : (S.tm === 't2' ? 15 : 5)) + (S.tr === 'phys' ? 25 : 20) + 12);
+    const behBonus = Math.min(14, S.beh.floorsViewed * 2 + S.beh.unitsToured * 3 + S.beh.roomsClicked + S.beh.aiSearches * 3);
+    const score = Math.min(99, (eqFits ? 30 : (eqK >= pr.reqK * 0.72 ? 16 : 6)) + (S.tm === 't1' ? 22 : (S.tm === 't2' ? 14 : 5)) + (S.tr === 'phys' ? 22 : 18) + 11 + behBonus);
     $('topScoreBadge').textContent = score;
     $('devScore').textContent = score;
     $('devPipeScore').textContent = score;
@@ -2782,6 +2985,11 @@
     $('devEq').innerHTML = `<span class="ltr">${eqText}</span> ${eqFits ? '✓' : '⚠'}`;
     $('devTour').textContent = S.tr === 'phys' ? T().trPhys : T().trVid;
     $('devPipeCur').textContent = S.lang === 'he' ? `🟢 דניאל כהן (טיפוס ${a.t} · קומה ${f})` : `🟢 Daniel Cohen (Type ${a.t} · Floor ${f})`;
+    $('devLeadName').innerHTML = S.lang === 'he' ? `דניאל כהן · <span class="ltr">052-XXX-XXXX</span>` : `Daniel Cohen · <span class="ltr">052-XXX-XXXX</span>`;
+    $('behTitle').textContent = T().behTitle;
+    $('behTrail').textContent = S.lang === 'he'
+      ? `${S.beh.floorsViewed} קומות נצפו · ${S.beh.unitsToured} דירות ב־3D · ${S.beh.roomsClicked} חדרים · ${S.beh.aiSearches} חיפושי AI`
+      : `${S.beh.floorsViewed} floors viewed · ${S.beh.unitsToured} 3D units · ${S.beh.roomsClicked} rooms · ${S.beh.aiSearches} AI searches`;
   }
 
   function renderUI() {
@@ -2804,10 +3012,39 @@
     $('btnHeroScroll').textContent = t.heroScroll;
     $('heroCredit').textContent = t.heroCredit;
 
-    // Section Head & Step Pills
+    // Section Head, Post-Form Mode Strip & AI Search
     $('pickSecTitle').textContent = t.pickTitle;
     $('pickSecSub').textContent = t.pickSub;
     $('sLbl1').textContent = t.s1; $('sLbl2').textContent = t.s2; $('sLbl3').textContent = t.s3;
+    $('pfLeadStatus').textContent = S.flowMode === 'post' ? t.pfPostStatus : t.pfShowStatus;
+    $('pfLeadHint').textContent   = S.flowMode === 'post' ? t.pfPostHint   : t.pfShowHint;
+    $('btnModePostForm').textContent = t.modePostBtn;
+    $('btnModeShowroom').textContent = t.modeShowBtn;
+    $('btnModePostForm').classList.toggle('active', S.flowMode === 'post');
+    $('btnModeShowroom').classList.toggle('active', S.flowMode === 'showroom');
+
+    $('aiBadgeLbl').textContent = t.aiBadge;
+    $('aiSearchInput').placeholder = t.aiPlaceholder;
+    $('btnAiSearch').textContent = t.aiGo;
+    $('aiChipsRow').innerHTML = t.aiChips.map(([lbl, q]) =>
+      `<button class="ai-chip" data-aiq="${q}">${lbl}</button>`
+    ).join('');
+    const resBox = $('aiResultsBox');
+    if (S.aiMatches.length > 0) {
+      resBox.classList.add('show');
+      resBox.innerHTML = S.aiMatches.map((m, idx) => `
+        <button class="ai-res-card" data-aib="${m.b}" data-aif="${m.f}" data-aiid="${m.a.b}-${m.a.t}" data-aiest="${m.est ? 1 : 0}">
+          <div>
+            <strong>${t.bldWord} ${BLD[m.b].n} · ${t.floorWord} ${m.f} · ${t.typeWord} ${m.a.t}</strong>
+            <small>${trKind(m.a.kind)} · ${m.a.area} ${t.sqmShort} + ${m.a.bal} ${t.balShort} · <span class="ltr">${m.pr.str}</span></small>
+          </div>
+          <span class="ai-res-jump">${t.aiJump}</span>
+        </button>
+      `).join('');
+    } else {
+      resBox.classList.remove('show');
+      resBox.innerHTML = '';
+    }
     $('stepBtn1').classList.toggle('active', S.stage === 'towers' || S.stage === 'slice');
     $('stepBtn2').classList.toggle('active', S.stage === 'apt');
     $('stepBtn3').classList.toggle('active', S.stage === 'fit');
@@ -2981,6 +3218,28 @@
   $('stepBtn2').onclick = () => setStage('apt');
   $('stepBtn3').onclick = () => setStage('fit');
 
+  $('btnModePostForm').onclick = () => { S.flowMode = 'post'; renderUI(); };
+  $('btnModeShowroom').onclick = () => { S.flowMode = 'showroom'; renderUI(); };
+
+  $('btnAiSearch').onclick = () => runAiApartmentSearch($('aiSearchInput').value || '5 rooms high floor sea');
+  $('aiSearchInput').addEventListener('keydown', e => {
+    if (e.key === 'Enter') { e.preventDefault(); runAiApartmentSearch($('aiSearchInput').value); }
+  });
+  $('aiChipsRow').onclick = e => {
+    const ch = e.target.closest('[data-aiq]');
+    if (!ch) return;
+    $('aiSearchInput').value = ch.textContent;
+    runAiApartmentSearch(ch.dataset.aiq);
+  };
+  $('aiResultsBox').onclick = e => {
+    const card = e.target.closest('[data-aiid]');
+    if (!card) return;
+    S.bld = card.dataset.aib;
+    S.floor = +card.dataset.aif;
+    const apt = BY_ID[card.dataset.aiid];
+    if (apt) enterApartment3D(apt, card.dataset.aiest === '1');
+  };
+
   $('btnView3D').onclick   = () => { S.towerVisualMode = '3d';   renderUI(); rebuildOverlays(); };
   $('btnViewPlan').onclick = () => { S.towerVisualMode = 'plan'; renderUI(); rebuildOverlays(); };
   $('btnViewDusk').onclick = () => { S.towerVisualMode = 'dusk'; renderUI(); rebuildOverlays(); };
@@ -3151,6 +3410,19 @@
   buildTowersWorld();
   syncRendererSize();
   setStage('towers');
+  if (urlParams.get('ai')) {
+    const q = urlParams.get('ai') === '1' ? '5 rooms high floor sea' : urlParams.get('ai');
+    $('aiSearchInput').value = S.lang === 'en' ? '5 rooms · high floor · sea view' : '5 חדרים קומה גבוהה לים';
+    runAiApartmentSearch(q);
+  }
+  if (urlParams.get('stage') === 'slice') openFloorSlice(S.bld, S.floor);
+  if (urlParams.get('stage') === 'apt') enterApartment3D(S.apt, false);
+  if (urlParams.get('crm') === '1') $('devDrawer').classList.add('open');
+  if (urlParams.get('fs') === '1') setFullscreen(true);
+  if (urlParams.get('nohero') === '1') { const h = document.querySelector('.hero'); if (h) h.style.display = 'none'; }
+  if (urlParams.get('scroll') === 'pick') {
+    setTimeout(() => { const el = $('pick'); if (el) el.scrollIntoView({ behavior: 'instant' }); }, 60);
+  }
   requestAnimationFrame(animate);
 })();
 </script>
