@@ -3413,8 +3413,9 @@
   /* ===================== EVENTS ===================== */
   const launchFull3D = () => {
     setFullscreen(true);
-    if (S.stage === 'towers') S.towerVisualMode = '3d';
-    renderUI(); rebuildOverlays();
+    // Every tour starts from the overlook of the three buildings.
+    S.towerVisualMode = '3d';
+    setStage('towers');
   };
   $('btnHero3D').onclick = launchFull3D;
   $('btnNav3D').onclick  = launchFull3D;

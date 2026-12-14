@@ -1,224 +1,278 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Group 3 · WalkIn · Assignment 3</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 @page{size:1920px 1080px;margin:0}
-:root{--paper:#F6F1E7;--ink:#26231F;--soft:#6B645A;--green:#2E5A4C;--clay:#B4563A;--rule:#D9D0BF}
-html,body{background:#222;color:var(--ink);font-family:'DM Sans',Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-.slide{width:1920px;height:1080px;background:var(--paper);padding:88px 140px 56px;display:flex;flex-direction:column;page-break-after:always;break-after:page;overflow:hidden}
+:root{--paper:#FAF9F6;--ink:#10201F;--soft:#5C6B69;--teal:#0C3F44;--terra:#B5532C;--rule:#DDE3E0;--tint:#EEF2EF}
+html,body{background:#222;color:var(--ink);font-family:'Schibsted Grotesk',Helvetica,Arial,sans-serif;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.slide{width:1920px;height:1080px;background:var(--paper);padding:80px 112px 44px;display:flex;flex-direction:column;page-break-after:always;break-after:page;overflow:hidden;position:relative}
 .slide:last-of-type{page-break-after:auto;break-after:auto}
-header{margin-bottom:48px}
-.label{font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:var(--clay);font-weight:700;margin-bottom:14px}
-h1,h2,h3{font-family:'Fraunces',Georgia,serif;font-weight:600;color:var(--ink)}
-h2{font-size:68px;line-height:1.1;letter-spacing:-.01em;max-width:1500px}
-h3{font-size:34px;margin:0 0 12px;color:var(--green)}
-main{flex:1;display:flex;flex-direction:column;justify-content:center;gap:44px;min-height:0}
-footer{display:flex;justify-content:space-between;font-size:18px;color:var(--soft);border-top:1px solid var(--rule);padding-top:18px}
-p{font-size:36px;line-height:1.4}
-p.small{font-size:28px;color:var(--soft)}
-b{font-weight:700}
+header{margin-bottom:28px}
+.label,.over{font-size:21px;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);font-weight:700;margin-bottom:16px}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.025em}
+h2{font-size:76px;line-height:1.05}
+h3{font-size:42px}
+h4{font-size:34px;line-height:1.15;margin-bottom:10px}
+p{font-size:32px;line-height:1.38}
+strong{font-weight:700}
+main{flex:1;min-height:0;display:flex;flex-direction:column;justify-content:center;gap:44px}
+footer{display:flex;justify-content:space-between;font-size:18px;color:var(--soft);padding-top:16px}
+.muted{color:var(--soft);font-size:25px}
 
-.cover-slide{padding-top:100px}
-.cover{display:grid;grid-template-columns:1fr 760px;gap:90px;align-items:center}
-.cover h1{font-size:200px;line-height:1;color:var(--green);margin:10px 0 24px}
-.lead{font-size:46px;line-height:1.25;font-family:'Fraunces',Georgia,serif;margin-bottom:44px;max-width:760px}
-.names{font-size:26px;color:var(--soft)}
-.cover img{width:100%;height:640px;object-fit:cover;object-position:100% center;border-radius:6px}
+.cover{padding:0;background:var(--teal);color:#fff}
+.cover main{display:grid;grid-template-columns:880px 1fr;grid-template-rows:1080px;gap:0}
+.cover-text{align-self:center;padding:0 0 0 112px}
+.cover .label{color:#F2B58F}
+.cover h1{font-size:196px;line-height:.95;letter-spacing:-.05em;margin:8px 0 40px}
+.lead{font-size:46px;line-height:1.25;font-weight:500;margin-bottom:72px}
+.names{font-size:28px;color:#B9D3D2}
+.cover-img{overflow:hidden;background:#dbe8ea}
+.cover-img img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.cover footer{position:absolute;left:112px;bottom:44px;color:#B9D3D2;gap:40px}
 
-.points{list-style:none;display:flex;flex-direction:column;gap:34px}
-.points li{font-size:38px;line-height:1.38;padding-left:34px;border-left:5px solid var(--clay)}
-.why{font-size:32px;background:#EBE3D2;padding:24px 32px;border-radius:6px;line-height:1.4}
+.stats{display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:56px}
+.stats>div{border-top:4px solid var(--teal);padding-top:30px}
+.stats b{display:block;font-size:92px;line-height:1;letter-spacing:-.045em;color:var(--teal);margin-bottom:22px;white-space:nowrap}
+.band{font-size:36px;font-weight:600;background:var(--tint);padding:30px 40px;border-radius:14px}
+.aside{font-size:27px;color:var(--soft)}
+.aside strong{color:var(--ink)}
 
-.two-col{display:grid;grid-template-columns:1fr 1fr;gap:100px}
-.three-col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:70px}
-.two-col p,.three-col p{margin-bottom:18px;font-size:33px}
-ol{padding-left:36px;font-size:33px;line-height:1.5}
-ol li{margin-bottom:10px}
-ol i{font-style:normal;color:var(--soft);font-size:28px}
-.roles{display:grid;grid-template-columns:200px 1fr;row-gap:30px;font-size:34px;line-height:1.35}
-.roles dt{font-family:'Fraunces',Georgia,serif;font-weight:600;color:var(--green);font-size:36px}
+.split{display:grid;grid-template-columns:720px 1fr;gap:100px;align-items:center}
+.hero-num b{display:block;font-size:250px;line-height:.9;letter-spacing:-.06em;color:var(--teal);margin-bottom:28px}
+.hero-num p{font-size:36px;margin-bottom:10px}
+.roles{display:grid;grid-template-columns:240px 1fr;font-size:36px;line-height:1.35}
+.roles dt,.roles dd{padding:34px 0;border-top:1px solid var(--rule)}
+.roles dt{font-weight:700;color:var(--terra)}
+.cycle{list-style:none;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.cycle li{font-size:24px;text-align:center;padding:20px 8px;background:var(--tint);color:var(--soft);border-radius:8px}
+.cycle li.on{background:var(--terra);color:#fff;font-weight:700}
 
-table{width:100%;border-collapse:collapse;font-size:31px}
-th{text-align:left;font-size:20px;text-transform:uppercase;letter-spacing:.1em;color:var(--soft);padding:0 16px 14px;border-bottom:2px solid var(--ink)}
-td{padding:16px 16px;border-bottom:1px solid var(--rule)}
-td:first-child{font-weight:700}
-td:last-child{color:var(--green);font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:30px}
+th{text-align:left;font-size:19px;text-transform:uppercase;letter-spacing:.12em;color:var(--soft);padding:0 24px 16px;border-bottom:3px solid var(--teal)}
+td{padding:19px 24px;border-bottom:1px solid var(--rule);height:104px}
+td strong{display:block;font-size:32px}
+td small{display:block;font-size:22px;color:var(--soft);margin-top:2px}
+td:last-child{font-weight:700;color:var(--teal)}
+tr.us td{background:var(--teal);color:#fff;border:0}
+tr.us td small{color:#B9D3D2}
 
-.quotes{display:grid;grid-template-columns:1fr 1fr;column-gap:60px;row-gap:10px}.quotes blockquote{font-size:38px}.quotes .small{grid-column:1/-1;font-size:24px}
-.results{list-style:none;display:flex;flex-direction:column;gap:30px}
-.results li{display:grid;grid-template-columns:200px 1fr;gap:30px;font-size:34px;line-height:1.35;align-items:baseline}
-.tag{font-size:20px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:6px 0;border-bottom:3px solid}
-.tag.yes{color:#2E6B3F}.tag.maybe{color:#8A6A12}.tag.no{color:var(--clay)}
-blockquote{font-family:'Fraunces',Georgia,serif;font-size:46px;border-left:5px solid var(--clay);padding-left:34px}
-blockquote span{display:block;font-family:'DM Sans',sans-serif;font-size:24px;color:var(--soft);margin-top:10px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.card{background:var(--tint);border-radius:18px;padding:38px 44px;display:grid;grid-template-columns:84px 1fr;column-gap:24px;align-items:start;align-content:start}
+.card .key{grid-row:span 2;align-self:start}
+.card h3{margin-top:14px}.card p{font-size:30px;margin-top:8px}
+.key{display:inline-flex;align-items:center;justify-content:center;width:76px;height:76px;border-radius:50%;background:var(--teal);color:#fff;font-size:36px;font-weight:700}
+.over{margin:16px 0 -20px}
+.trio{display:grid;grid-template-columns:1fr 1fr 1fr;gap:56px}
+.trio>div{border-top:4px solid var(--teal);padding-top:24px}
+.trio p{font-size:29px;color:var(--soft)}
 
-.video-slide header{margin-bottom:24px}.video-slide h2{font-size:56px}
-.video{flex:1;min-height:0;position:relative;background:#1d1b18;border-radius:6px;overflow:hidden;display:flex}
-.video.drag-over{outline:4px solid var(--clay)}
+.verdicts{list-style:none}
+.verdicts li{display:grid;grid-template-columns:200px 220px 1fr;gap:32px;align-items:center;padding:30px 0;border-top:1px solid var(--rule)}
+.verdicts h4{margin:0}
+.verdicts p{font-size:31px}
+.pill{font-size:21px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;text-align:center;padding:12px 0;border-radius:40px}
+.pill.maybe{background:#F6E7BD;color:#6B4E00}
+.pill.no{background:var(--terra);color:#fff}
+.quotes{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.quotes blockquote{background:var(--teal);color:#fff;border-radius:18px;padding:36px 44px;font-size:42px;font-weight:600;line-height:1.25;letter-spacing:-.015em}
+
+.lede{font-size:34px;max-width:1500px}
+.mvp .key{width:60px;height:60px;font-size:28px;margin-bottom:18px}
+.mvp>div{background:var(--tint);border:0;border-radius:18px;padding:30px 36px}
+.facts{display:grid;grid-template-columns:290px 1fr;font-size:29px;line-height:1.35}
+.facts dt,.facts dd{padding:14px 0;border-top:1px solid var(--rule)}
+.facts dt{font-weight:700;color:var(--terra)}
+
+.video-slide{padding-top:56px}
+.video-slide header{display:flex;align-items:baseline;gap:32px;margin-bottom:24px}
+.video-slide h2{font-size:52px}
+.video-slide main{gap:12px}
+.video{flex:1;min-height:0;position:relative;background:#dbe8ea;border-radius:18px;overflow:hidden;display:flex}
+.video.drag-over{outline:4px solid var(--terra)}
 .video video{width:100%;height:100%;object-fit:contain}
-.vid-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(30,28,24,.55);color:#fff;font-family:'Fraunces',serif;font-size:56px;pointer-events:none}
-.vid-note.hidden{display:none}
-.toolbar{display:flex;gap:18px;font-size:20px}
-.toolbar label,.toolbar a{color:var(--green);border-bottom:2px solid var(--green);cursor:pointer;text-decoration:none}
+.vid-note{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(12,63,68,.45);color:#fff;font-size:56px;font-weight:700;pointer-events:none}
+.vid-note.hidden{display:none}.vid-note{display:none}
 .print-still{display:none}
-[data-slide="4"] header{margin-bottom:20px}[data-slide="4"] main{gap:24px}[data-slide="4"] table{font-size:28px}[data-slide="4"] td{padding:11px 16px}[data-slide="4"] .why{font-size:28px;padding:18px 28px}
+.toolbar{display:flex;gap:18px;font-size:20px}
+.toolbar label,.toolbar a{color:var(--teal);border-bottom:2px solid var(--teal);cursor:pointer;text-decoration:none}
 @media print{.toolbar,.vid-note,.video video{display:none!important}.print-still{display:block;width:100%;height:100%;object-fit:contain}}
 
-.q-slide{background:var(--green);color:#fff}
-.q-slide footer{color:#C5D6CE;border-top-color:rgba(255,255,255,.25)}
-.q-slide .label{color:#F0C9A8}
-.q-slide .next{font-size:30px;color:#D9E5DF;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:26px}
-.q-slide .q{margin-top:20px}
-.q-slide h2{color:#fff;font-size:76px;max-width:1550px}
+.ask{background:var(--teal);color:#fff}
+.ask .label{color:#F2B58F;margin:0}
+.ask h2{font-size:112px;line-height:1.08;max-width:1640px}
+.ask .next{font-size:32px;color:#C9DEDD;border-top:1px solid rgba(255,255,255,.25);padding-top:36px;margin-top:40px}
+.ask footer{color:#B9D3D2}
 
+
+.flow{display:flex;align-items:stretch;gap:22px}
+.node{flex:1;background:var(--tint);border-radius:22px;padding:40px 40px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.node b{font-size:56px;letter-spacing:-.03em;line-height:1.05}
+.node span{font-size:30px;color:var(--soft);line-height:1.3}
+.node.hot{background:var(--terra);color:#fff}.node.on{background:var(--teal);color:#fff}
+.node.hot span,.node.on span{color:rgba(255,255,255,.85)}
+.arr{font-style:normal;align-self:center;font-size:52px;color:var(--terra)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.stat{border-top:4px solid var(--teal);padding-top:22px;display:flex;align-items:baseline;gap:36px}
+.stat b{font-size:118px;line-height:1;letter-spacing:-.05em;color:var(--teal);white-space:nowrap}
+.stat span{font-size:32px;line-height:1.3;max-width:330px}
+.hero-num b{font-size:290px}.hero-num p{font-size:40px;max-width:620px}
+.split{grid-template-columns:760px 1fr}
+.roles{display:flex;flex-direction:column;gap:18px}
+.roles>div{background:var(--tint);border-radius:18px;padding:34px 44px;display:grid;grid-template-columns:250px 1fr;align-items:center}
+.roles span{font-size:28px;color:var(--terra);font-weight:700}.roles b{font-size:44px;letter-spacing:-.02em}
+table{font-size:34px}td{height:102px}td strong{font-size:36px}
+.dirs{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.dir{border:3px solid var(--rule);border-radius:24px;padding:34px 36px;display:grid;grid-template-columns:76px 1fr;gap:28px 22px;align-items:center}
+.dir .flow{grid-column:1/-1;gap:10px}
+.mini .node{padding:24px 16px;text-align:center;border-radius:14px;min-height:150px;gap:6px}
+.mini .node b{font-size:34px}.mini .node span{font-size:21px}.mini .arr{font-size:32px}
+.trio p{font-size:32px}
+.verdicts{gap:28px;list-style:none}
+.verdicts>div{border:0;background:var(--tint);border-radius:22px;padding:36px 40px}
+.verdicts>div.bad{background:#F7E4DB}
+.verdicts h4{font-size:52px;margin:24px 0 8px}.verdicts p{font-size:32px;color:var(--ink)}
+.verdicts .pill{display:inline-block;width:200px}
+.proof{display:grid;grid-template-columns:1fr 760px;gap:56px;align-items:stretch}
+.funnel{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:end}
+.funnel .over{grid-column:1/-1;margin:0 0 8px}
+.funnel div{background:var(--teal);color:#fff;border-radius:12px;padding:22px 0;text-align:center}
+.funnel b{display:block;font-size:64px;line-height:1.05;letter-spacing:-.03em}.funnel span{font-size:24px;color:#B9D3D2}
+.proof blockquote{border-left:8px solid var(--terra);padding-left:36px;font-size:48px;font-weight:700;line-height:1.2;letter-spacing:-.02em;align-self:center}
+.proof small{display:block;font-size:24px;font-weight:500;color:var(--soft);margin-top:14px}
+.split.mvp{grid-template-columns:720px 1fr;gap:72px}
+.split.mvp>.price{background:var(--teal);color:#fff;border-radius:24px;padding:40px 52px}
+.price b{display:block;font-size:150px;line-height:1;letter-spacing:-.05em}
+.price span{display:block;font-size:32px;margin:6px 0 20px}
+.price small{display:block;font-size:26px;color:#F2B58F;border-top:1px solid rgba(255,255,255,.25);padding-top:18px}
+.facts{grid-template-columns:250px 1fr;font-size:32px}.facts dt,.facts dd{padding:30px 0}
+
+h2{font-size:100px}
+.lead{font-size:58px}
+.node{align-items:center;text-align:center;padding:56px 30px}
+.node b{font-size:68px}.node span{font-size:34px}
+.stat b{font-size:150px}.stat span{font-size:44px;max-width:none}
+.aside{font-size:30px}
+.hero-num b{font-size:340px}.hero-num p{font-size:52px}
+.roles span{font-size:34px}.roles b{font-size:58px}
+.cycle li{font-size:28px}
+table{font-size:44px}td strong{font-size:44px}th{font-size:24px}td{height:106px}
+.dir h3{font-size:52px}
+.mini .node{min-height:190px}.mini .node b{font-size:54px}
+.tests h4{font-size:56px}.tests p{font-size:46px;color:var(--teal);font-weight:600}
+.verdicts h4{font-size:66px}.verdicts p{font-size:40px}
+blockquote.big{font-size:80px;font-weight:700;letter-spacing:-.025em;line-height:1.15;border-left:10px solid var(--terra);padding-left:48px}
+.split.mvp>.price b{font-size:170px}.price span{font-size:40px}.price small{font-size:30px}
+.facts{grid-template-columns:180px 1fr;font-size:44px}
+.ask h2{font-size:150px}.ask .next{font-size:42px}
+footer{font-size:18px}
 @media screen{
   body.deck-view{margin:0;height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center;background:#222}
-  body.deck-view .slide{display:none;transform-origin:center center}
+  body.deck-view .slide{display:none;flex-shrink:0;transform-origin:center center}
   body.deck-view .slide.active-slide{display:flex}
-  .deck-hud{position:fixed;bottom:14px;right:20px;z-index:9999;background:#2E5A4C;color:#fff;padding:8px 14px;border-radius:6px;font-size:14px;display:flex;gap:10px;align-items:center}
+  .deck-hud{position:fixed;bottom:14px;right:20px;z-index:9999;background:#0C3F44;color:#fff;padding:8px 14px;border-radius:6px;font-size:14px;display:flex;gap:10px;align-items:center}
   .deck-hud button{background:rgba(255,255,255,.18);border:0;color:#fff;padding:4px 10px;border-radius:4px;cursor:pointer}
 }
 @media print{.deck-hud{display:none!important}body.deck-view{display:block}body.deck-view .slide{display:flex!important;transform:none!important}}
 </style></head><body>
-<section class="slide cover-slide" data-slide="1">
+<section class="slide cover" data-slide="1">
   
   <main>
-    <div class="cover">
-      <div>
-        <p class="label">Group 3 · Real Estate Entrepreneurship</p>
-        <h1>WalkIn</h1>
-        <p class="lead">Show buyers the apartment in 3D, right after they leave their number.</p>
-        <p class="names">Ori Feinberg · Roey Bosmi · Avraham Sassi</p>
-      </div>
-      <img src="slides-assets/en-towers.png" alt="">
-    </div></main>
+    <div class="cover-text">
+      <p class="label">Group 3 · Real Estate Entrepreneurship</p>
+      <h1>WalkIn</h1>
+      <p class="lead">Leave a number.<br>Walk the home.</p>
+      <p class="names">Ori Feinberg · Roey Bosmi · Avraham Sassi</p>
+    </div>
+    <div class="cover-img"><img src="slides-assets/cover.png" alt="3D cutaway of an apartment in WalkIn"></div></main>
   <footer><span>Reichman University · 14 December 2026</span><span>1 / 9</span></footer>
 </section>
 <section class="slide " data-slide="2">
-  <header><p class="label">The problem</p><h2>Developers pay for leads, then call them blind.</h2></header>
-  <main>
-    <ul class="points">
-      <li><b>Ads cost more, sales do not follow.</b> Israel Canada spent ₪70M on marketing in 2025, up from ₪39M, mainly for one project. That project sold 59 apartments, down from 99.</li>
-      <li><b>Each lead costs money.</b> A lead for a new apartment sells for ₪90 to ₪120.</li>
-      <li><b>Leads wait.</b> A developer's sales rep told our class that about 40% of inquiries come in the evening or at night.</li>
-      <li><b>Reps call blind.</b> A buyer leaves a name and a phone number. That says little about who is serious.</li>
-    </ul>
-    <p class="why"><b>Why we chose this idea:</b> no inventory risk (SellSure), no hardware on site (FloorView), and it lives inside the marketing budget developers already spend.</p></main>
-  <footer><span>Sources in the evidence sheet: Globes, Leady, class guest (26 Oct 2026).</span><span>2 / 9</span></footer>
+  <header><p class="label">The problem</p><h2>A lead is just a number.</h2></header>
+  <main><div class="flow "><div class="node "><b>Ad</b><span></span></div><i class="arr">→</i><div class="node "><b>Form</b><span></span></div><i class="arr">→</i><div class="node hot"><b>Blind call</b><span></span></div></div>
+    <div class="duo">
+      <div class="stat"><b>₪90–120</b><span>per lead</span></div>
+      <div class="stat"><b>4 in 10</b><span>come at night</span></div>
+    </div>
+    <p class="aside">Why this idea: no stock, no hardware.</p></main>
+  <footer><span>Leady · class guest, 26 Oct 2026</span><span>2 / 9</span></footer>
 </section>
 <section class="slide " data-slide="3">
-  <header><p class="label">The customers</p><h2>We start with developers who sell apartments off-plan.</h2></header>
+  <header><p class="label">First customers</p><h2>Off-plan developers.</h2></header>
   <main>
-    <div class="two-col">
-      <div>
-        <h3>First customer</h3>
-        <p>Mid-size and large apartment developers with their own sales office.</p>
-        <p class="small">We estimate about 120 of the 687 active developers fit, with roughly 3 sales offices each.</p>
-        <h3>Where it sits</h3>
-        <p>Pre-sale marketing, before construction is finished.</p>
-      </div>
-      <div>
-        <dl class="roles">
-          <dt>Pays</dt><dd>The developer, from the marketing budget.</dd>
-          <dt>Decides</dt><dd>VP Marketing or VP Sales.</dd>
-          <dt>Can block</dt><dd>Sales reps, the ad agency, the CRM team, price secrecy.</dd>
-        </dl>
-      </div>
-    </div></main>
-  <footer><span>Segment size is our assumption, based on Ministry of Finance data (2024).</span><span>3 / 9</span></footer>
-</section>
-<section class="slide " data-slide="4">
-  <header><p class="label">Competitors</p><h2>Other options each solve part of it.</h2></header>
-  <main>
-    <table>
-      <thead><tr><th></th><th>Price</th><th>Where they win</th><th>Where we win</th></tr></thead>
-      <tbody><tr><td>Do nothing</td><td>No new spend</td><td>Keeps every lead</td><td>Buyer sees the apartment</td></tr><tr><td>Excel and phone calls</td><td>Rep time</td><td>Already in place</td><td>Records what buyers viewed</td></tr><tr><td>bmby (CRM)</td><td>Quote</td><td>Contracts and records</td><td>Adds a buyer 3D tour</td></tr><tr><td>Elevate / Real Forest</td><td>Quote</td><td>Polished 3D presentation</td><td>Viewing data sent to the CRM</td></tr><tr><td>Netcall (answering)</td><td>₪249–5,990 a month + VAT</td><td>Real people answer</td><td>Buyer can see, not only talk</td></tr><tr><td>CallBot (AI voice)</td><td>₪490–1,990 a month</td><td>Cheap, answers calls</td><td>Shows floor plans in 3D</td></tr></tbody>
-    </table>
-    <p class="why"><b>Why switch:</b> it sits on top of bmby and takes no lead away. Our price idea, ₪3,500 a month per project, is not tested.</p></main>
-  <footer><span>Prices from company websites, checked December 2026.</span><span>4 / 9</span></footer>
-</section>
-<section class="slide " data-slide="5">
-  <header><p class="label">What we tested</p><h2>Two options, three tests, one interview.</h2></header>
-  <main>
-    <div class="two-col">
-      <div>
-        <h3>Two ways to solve it</h3>
-        <p><b>A. Software.</b> Replace the contact form with a 3D journey: pick an apartment, see a price range, answer 3 questions, book a tour.</p>
-        <p><b>B. Service.</b> Keep the form. We answer every lead within 5 minutes by WhatsApp or phone, and filter.</p>
-      </div>
-      <div>
-        <h3>Three tests, set before the interview</h3>
-        <ol>
-          <li><b>Problem:</b> costs ₪15k a month or 10 staff hours a week, and reply speed or filtering changes sales.</li>
-          <li><b>Payer:</b> names a current spend, who signs about ₪3,000 a month, and who can block.</li>
-          <li><b>Switch:</b> picks A or B, sees no deal-breaker, and commits to a next step.</li>
-        </ol>
+    <div class="split">
+      <div class="hero-num"><b>~120</b><p>with a sales office</p></div>
+      <div class="roles">
+        <div><span>Pays</span><b>Developer</b></div>
+        <div><span>Decides</span><b>VP Sales</b></div>
+        <div><span>Blocks</span><b>Sales reps</b></div>
       </div>
     </div>
-    <p class="why"><b>We spoke to:</b> Alon, Head of Marketing and Offices at Amot Investments, 13 December 2026 (22-minute recording).</p></main>
-  <footer><span>Questions and pass rules are in the evidence sheet.</span><span>5 / 9</span></footer>
+    <ol class="cycle"><li>Acquisition</li><li>Development</li><li class="on">Pre-sale</li><li>Construction</li><li>Operations</li><li>Exit</li></ol></main>
+  <footer><span>Our estimate, of 687 developers (Calcalist, 2024)</span><span>3 / 9</span></footer>
+</section>
+<section class="slide " data-slide="4">
+  <header><p class="label">Competitors</p><h2>We add, not replace.</h2></header>
+  <main>
+    <table>
+      <thead><tr><th></th><th>Per month</th><th>Wins at</th></tr></thead>
+      <tbody><tr><td><strong>Excel + phone</strong></td><td>₪0</td><td>Simple</td></tr><tr><td><strong>bmby</strong></td><td>Quote</td><td>Contracts</td></tr><tr><td><strong>Elevate, Real Forest</strong></td><td>Quote</td><td>Visuals</td></tr><tr><td><strong>Netcall</strong></td><td>₪249–5,990</td><td>Humans</td></tr><tr><td><strong>CallBot</strong></td><td>₪490–1,990</td><td>Cheap</td></tr><tr class="us"><td><strong>WalkIn</strong></td><td>₪3,000*</td><td>3D + buyer data</td></tr></tbody>
+    </table></main>
+  <footer><span>*Our guess. Netcall + VAT. Company websites, Dec 2026</span><span>4 / 9</span></footer>
+</section>
+<section class="slide " data-slide="5">
+  <header><p class="label">What we tested</p><h2>Two ideas. Three tests.</h2></header>
+  <main><div class="dirs"><div class="dir"><span class="key">A</span><h3>Software</h3><div class="flow mini"><div class="node on"><b>3D</b><span></span></div><i class="arr">→</i><div class="node "><b>Visit</b><span></span></div></div></div><div class="dir"><span class="key">B</span><h3>Service</h3><div class="flow mini"><div class="node "><b>Form</b><span></span></div><i class="arr">→</i><div class="node on"><b>5-min call</b><span></span></div></div></div></div>
+    <div class="trio tests">
+      <div><h4>Problem?</h4><p>₪15,000 a month</p></div>
+      <div><h4>Payer?</h4><p>Signs ₪3,000</p></div>
+      <div><h4>Switch?</h4><p>Commits</p></div>
+    </div></main>
+  <footer><span>Alon, Head of Marketing, Amot · 13 Dec 2026</span><span>5 / 9</span></footer>
 </section>
 <section class="slide " data-slide="6">
-  <header><p class="label">What we found</p><h2>Our first design would lose leads.</h2></header>
+  <header><p class="label">What we found</p><h2>3D only after the form.</h2></header>
   <main>
-    <ul class="results">
-      <li><span class="tag maybe">Unclear</span><div><b>Problem.</b> He gave a funnel: about 300 leads, 60 hot, 10 move on, 5 sign. No monthly cost or staff hours, and nothing on reply speed.</div></li>
-      <li><span class="tag maybe">Unclear</span><div><b>Payer.</b> They already run ads and a CRM. The blocker: sales wants every lead. Who signs, and our price, we did not learn.</div></li>
-      <li><span class="tag no">Refuted</span><div><b>Switch.</b> No commitment. <b>A:</b> a journey before the team gets the lead was a no; a 3D tool after it interested him. <b>B:</b> not discussed on the recording.</div></li>
-    </ul>
-    <div class="quotes">
-      <blockquote>“I want to touch everything that breathes.”</blockquote>
-      <blockquote>“It suits a private home customer more.”</blockquote>
-      <p class="small">Alon, Amot Investments, translated from Hebrew</p>
-    </div></main>
-  <footer><span>From the recorded interview. No commitment received; Amot rents offices, not homes.</span><span>6 / 9</span></footer>
+    <div class="trio verdicts">
+      <div><span class="pill maybe">Unclear</span><h4>Problem</h4><p>No cost given</p></div>
+      <div><span class="pill maybe">Unclear</span><h4>Payer</h4><p>Price not tested</p></div>
+      <div class="bad"><span class="pill no">Refuted</span><h4>Switch</h4><p>No commitment</p></div>
+    </div>
+    <blockquote class="big">“I want to touch everything that breathes.”</blockquote></main>
+  <footer><span>Alon, translated. Leases offices. B not discussed.</span><span>6 / 9</span></footer>
 </section>
 <section class="slide " data-slide="7">
-  <header><p class="label">What we changed</p><h2>Phone number first, 3D second.</h2></header>
-  <main>
-    <div class="three-col">
-      <div>
-        <h3>What changed, and why</h3>
-        <p>Phone number first, 3D after. Sales wants every lead.</p>
-        <p>Homes only. He said 3D suits home buyers more than office tenants.</p>
-      </div>
-      <div>
-        <h3>First version</h3>
-        <ol>
-          <li>3D tour after the form <i>(no filter before it)</i></li>
-          <li>Sales office screen to move between floors <i>(he saw use there)</i></li>
-          <li>Viewing history sent to the CRM <i>(every lead stays)</i></li>
-        </ol>
-        <p class="small">Left out: quiz, word search, contracts, replacing bmby.</p>
-      </div>
-      <div>
-        <h3>Price</h3>
-        <p>A developer pays about ₪3,500 a month per project, from its marketing budget.</p>
-        <h3>Our edge over general AI</h3>
-        <p>We turn real Israeli floor plans into 3D, and we keep the viewing data.</p>
-      </div>
+  <header><p class="label">What we changed</p><h2>Number first. 3D second.</h2></header>
+  <main><div class="flow "><div class="node on"><b>3D tour</b><span>No lead lost</span></div><i class="arr">→</i><div class="node "><b>Office screen</b><span>Where they saw use</span></div><i class="arr">→</i><div class="node "><b>CRM views</b><span>Sales stays in charge</span></div></div>
+    <div class="split mvp">
+      <div class="price"><b>₪3,000</b><span>a month per project</span><small>Developer pays. Our guess.</small></div>
+      <dl class="facts">
+        <dt>Cut</dt><dd>Quiz, contracts</dd>
+        <dt>Test</dt><dd>Video tour, 14 days</dd>
+        <dt>Ours</dt><dd>Floor plans + data</dd>
+      </dl>
     </div></main>
-  <footer><span>Chosen direction: A, adjusted. Test with no new code: 14 days, send half of new leads a link to a recorded walkthrough.</span><span>7 / 9</span></footer>
+  <footer><span>Homes only: “suits a private home customer more”</span><span>7 / 9</span></footer>
 </section>
 <section class="slide video-slide" data-slide="8">
-  <header><p class="label">Demo</p><h2>The website</h2></header>
+  <header><p class="label">Demo</p><h2>Take a tour.</h2></header>
   <main>
     <div class="video" id="videoDropZone">
-      <video id="demoVideo" src="slides-assets/demo.mp4" poster="slides-assets/en-first-screen.png" controls playsinline preload="metadata"></video>
+      <video id="demoVideo" src="slides-assets/demo.mp4" poster="slides-assets/en-towers.png" controls playsinline preload="metadata"></video>
       <div class="vid-note" id="vidOverlay">Screen recording</div>
-      <img class="print-still" src="slides-assets/en-updated-explorer.png" alt="3D view of the project in the WalkIn prototype">
+      <img class="print-still" src="slides-assets/en-towers.png" alt="The WalkIn tour opening on the three buildings">
     </div>
     <div class="toolbar"><label for="vidInput">Load video</label><input id="vidInput" type="file" accept="video/*" style="display:none"><a href="https://orifeinberg7-coder.github.io/walkin-3d/?lang=en" target="_blank">Open live site</a></div></main>
   <footer><span>https://orifeinberg7-coder.github.io/walkin-3d/</span><span>8 / 9</span></footer>
 </section>
-<section class="slide q-slide" data-slide="9">
+<section class="slide ask" data-slide="9">
   
   <main>
-    <p class="next"><b>Next:</b> do leads who see the apartment after leaving their number book more meetings? We test it for 14 days on one project.</p>
-    <div class="q"><p class="label">Question for the room</p><h2>Who can introduce us to a sales manager at a developer selling new apartments?</h2></div></main>
-  <footer><span>Group 3 · Ori Feinberg · Roey Bosmi · Avraham Sassi</span><span>9 / 9</span></footer>
+    <p class="label">Question for you</p>
+    <h2>Know a developer's<br>sales manager?</h2>
+    <p class="next">Next test: do tours book more meetings?</p></main>
+  <footer><span>Group 3</span><span>9 / 9</span></footer>
 </section><div class="deck-hud"><button onclick="_deckPrev()">‹</button><span id="hudCount">1 / 9</span><button onclick="_deckNext()">›</button></div>
 <script>
 (function(){
